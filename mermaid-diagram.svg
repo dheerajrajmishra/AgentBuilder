@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1591.706083333333 1254.4" width="1591.706083333333" height="1254.4" style="--bg:#18181B;--fg:#F4F4F5;--line:#71717A;--muted:#A1A1AA;--surface:#27272A;--border:#3F3F46;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<g class="subgraph" data-id="Frontend" data-label="Browser UI (ui/static/)">
+  <rect x="80.62450000000013" y="130.9" width="403.6949999999998" height="181.8" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="80.62450000000013" y="130.9" width="403.6949999999998" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="92.62450000000013" y="144.9" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Browser UI (ui/static/)</text>
+</g>
+<g class="subgraph" data-id="Launcher" data-label="CLI Entrypoint">
+  <rect x="562.53175" y="215.8" width="439.26299999999986" height="96.9" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="562.53175" y="215.8" width="439.26299999999986" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="574.53175" y="229.8" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">CLI Entrypoint</text>
+</g>
+<g class="subgraph" data-id="Server" data-label="Web &amp; SSE Server (ui/server.py)">
+  <rect x="40" y="441" width="764.4129999999998" height="181.8" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="40" y="441" width="764.4129999999998" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="52" y="455" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Web &amp; SSE Server (ui/server.py)</text>
+</g>
+<g class="subgraph" data-id="Shared" data-label="Shared Layer (shared/)">
+  <rect x="186.04299999999984" y="875.7" width="960.0610833333332" height="181.8" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="186.04299999999984" y="875.7" width="960.0610833333332" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="198.04299999999984" y="889.7" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Shared Layer (shared/)</text>
+</g>
+<g class="subgraph" data-id="Backends" data-label="Agent Backends">
+  <rect x="613.2170833333333" y="682.8000000000001" width="858.9649999999997" height="132.9" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="613.2170833333333" y="682.8000000000001" width="858.9649999999997" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="625.2170833333333" y="696.8000000000001" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Agent Backends</text>
+</g>
+<g class="subgraph" data-id="External" data-label="LLM &amp; Local Storage">
+  <rect x="769.3568333333332" y="1117.5" width="726.6219999999998" height="96.9" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="769.3568333333332" y="1117.5" width="726.6219999999998" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="781.3568333333332" y="1131.5" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">LLM &amp; Local Storage</text>
+</g>
+<polyline class="edge" data-from="User" data-to="HTML" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="382.7651666666667,76.9 382.7651666666667,125.9 282.47200000000004,125.9 282.47200000000004,174.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="User" data-to="RunPy" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="382.7651666666667,76.9 382.7651666666667,125.9 782.16325,125.9 782.16325,259.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="JS" data-to="EPHealth" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="REST JSON" points="189.54825000000008,296.70000000000005 189.54825000000005,354.70000000000005 144.70929166666667,354.70000000000005 144.70929166666667,423 99.87033333333329,423 99.87033333333326,569.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="JS" data-to="EPAgents" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="REST JSON" points="282.47200000000004,296.70000000000005 282.4719999999999,545.9 296.03733333333327,545.9 296.03733333333327,569.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="JS" data-to="EPStream" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="fetch() ReadableStream SSE" points="375.39575,296.70000000000005 375.39575,342.70000000000005 596.7678333333333,342.70000000000005 596.7678333333333,423 687.2386666666666,423 687.2386666666665,569.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="RunPy" data-to="FastAPI" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="--backend ui" points="680.3475,296.70000000000005 680.3475,354.70000000000005 390.029,354.70000000000005 390.02899999999994,485" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="RunPy" data-to="ADK" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="--backend adk" points="782.16325,296.70000000000005 782.16325,354.70000000000005 846.3857499999999,354.70000000000005 846.3857499999999,726.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="RunPy" data-to="LG" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="--backend langgraph" points="883.9789999999998,296.70000000000005 883.9789999999998,354.70000000000005 968.180625,354.70000000000005 968.180625,640.8 1298.4447499999997,640.8 1298.4447499999997,726.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="EPAgents" data-to="Registry" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="336.25049999999993,606.8 336.25050000000005,857.6999999999999 327.91733333333326,857.6999999999999 327.91733333333326,919.7" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="EPStream" data-to="Registry" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="636.6514999999999,606.8 636.6514999999999,666.8 390.8544999999999,666.8 390.8544999999999,919.7" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="EPStream" data-to="ADK" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="636.6514999999999,606.8 636.6514999999999,666.8 792.0935833333333,666.8 792.0935833333333,726.8000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="EPStream" data-to="LG" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="636.6514999999999,606.8 636.6514999999999,666.8 1219.5760833333331,666.8 1219.5760833333331,726.8000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="ADK" data-to="Config" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="737.8014166666667,763.7 737.8014166666667,980.6 543.2984999999999,980.6 543.2984999999999,1004.6" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="LG" data-to="Config" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="1140.7074166666664,763.7 1140.7074166666664,980.6 543.2984999999999,980.6 543.2984999999999,1004.6" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="ADK" data-to="Mailbox" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="846.3857499999999,763.7 846.3857499999999,841.7 879.7895833333331,841.7 879.7895833333331,919.7" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="LG" data-to="Mailbox" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="1298.4447499999997,763.7 1298.4447499999997,841.7 879.7895833333331,841.7 879.7895833333331,919.7" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="ADK" data-to="Gemini" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="google-genai SDK (StreamingMode.SSE)" points="873.5318333333332,763.7 873.5318333333332,787.7 1229.576083333333,787.7 1229.576083333333,1031.2 1274.104083333333,1031.2 1274.104083333333,1099.5 1263.3041666666663,1099.5 1263.3041666666663,1161.5" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="LG" data-to="Gemini" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="langchain-google-genai (astream)" points="1337.8790833333333,763.7 1337.8790833333333,1031.2 1468.834083333333,1031.2 1468.834083333333,1099.5 1371.6414999999997,1099.5 1371.6414999999997,1161.5" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Mailbox" data-to="Inbox" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="879.7895833333331,956.6 879.7895833333331,1059.05 875.6153333333332,1059.05 875.6153333333332,1161.5" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Mailbox" data-to="Drafts" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="879.7895833333331,956.6 879.7895833333331,1059.05 1060.420333333333,1059.05 1060.420333333333,1161.5" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="HTML" data-to="JS" data-style="solid" data-arrow-start="true" data-arrow-end="true" points="282.47200000000004,211.8 282.47200000000004,259.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" marker-start="url(#arrowhead-start)" />
+<polyline class="edge" data-from="FastAPI" data-to="EPHealth" data-style="solid" data-arrow-start="false" data-arrow-end="false" points="390.029,521.9 390.029,545.9 121.8055,545.9 121.8055,569.9" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="edge" data-from="FastAPI" data-to="EPAgents" data-style="solid" data-arrow-start="false" data-arrow-end="false" points="390.029,521.9 390.029,545.9 336.2505,545.9 336.2505,569.9" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="edge" data-from="FastAPI" data-to="EPStream" data-style="solid" data-arrow-start="false" data-arrow-end="false" points="390.029,521.9 390.029,545.9 636.6514999999999,545.9 636.6514999999999,569.9" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="edge" data-from="Registry" data-to="Config" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="390.8544999999999,956.6 390.8544999999999,980.6 543.2984999999999,980.6 543.2984999999999,1004.6" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="JS" data-to="EPHealth" data-label="REST JSON">
+  <rect x="106.20929166666669" y="361.70000000000005" width="76.45599999999999" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="144.43729166666668" y="376.85" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">REST JSON</text>
+</g>
+<g class="edge-label" data-from="JS" data-to="EPAgents" data-label="REST JSON">
+  <rect x="243.97199999999998" y="361.70000000000005" width="76.45599999999999" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="282.2" y="376.85" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">REST JSON</text>
+</g>
+<g class="edge-label" data-from="JS" data-to="EPStream" data-label="fetch() ReadableStream SSE">
+  <rect x="521.7678333333333" y="361.70000000000005" width="149.518" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="596.5268333333333" y="376.85" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">fetch() ReadableStream SSE</text>
+</g>
+<g class="edge-label" data-from="RunPy" data-to="FastAPI" data-label="--backend ui">
+  <rect x="352.029" y="361.70000000000005" width="75.26800000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="389.663" y="376.85" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">--backend ui</text>
+</g>
+<g class="edge-label" data-from="RunPy" data-to="ADK" data-label="--backend adk">
+  <rect x="803.8857499999999" y="361.70000000000005" width="84.77200000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="846.2717499999999" y="376.85" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">--backend adk</text>
+</g>
+<g class="edge-label" data-from="RunPy" data-to="LG" data-label="--backend langgraph">
+  <rect x="910.180625" y="603.5" width="115.66000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="968.010625" y="618.65" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">--backend langgraph</text>
+</g>
+<g class="edge-label" data-from="ADK" data-to="Gemini" data-label="google-genai SDK (StreamingMode.SSE)">
+  <rect x="1170.1040833333332" y="1038.2" width="207.73" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1273.9690833333332" y="1053.3500000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">google-genai SDK (StreamingMode.SSE)</text>
+</g>
+<g class="edge-label" data-from="LG" data-to="Gemini" data-label="langchain-google-genai (astream)">
+  <rect x="1381.8340833333332" y="1038.2" width="173.872" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1468.770083333333" y="1053.3500000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">langchain-google-genai (astream)</text>
+</g>
+<g class="node" data-id="User" data-label="User (Browser or Terminal)" data-shape="rectangle">
+  <rect x="281.3916666666667" y="40" width="202.74699999999996" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="382.7651666666667" y="58.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">User (Browser or Terminal)</text>
+</g>
+<g class="node" data-id="HTML" data-label="index.html &amp; styles.css" data-shape="rectangle">
+  <rect x="196.28900000000004" y="174.9" width="172.36599999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="282.47200000000004" y="193.35000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">index.html &amp; styles.css</text>
+</g>
+<g class="node" data-id="JS" data-label="app.js (Multi-Pane State, SSE Parser, + Add Agent Modal)" data-shape="rectangle">
+  <rect x="96.62450000000013" y="259.8" width="371.6949999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="282.47200000000004" y="278.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">app.js (Multi-Pane State, SSE Parser, + Add Agent Modal)</text>
+</g>
+<g class="node" data-id="RunPy" data-label="run_agent.py (ADK CLI / ADK Web / LangGraph CLI / UI Server)" data-shape="rectangle">
+  <rect x="578.53175" y="259.8" width="407.26299999999986" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="782.16325" y="278.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">run_agent.py (ADK CLI / ADK Web / LangGraph CLI / UI Server)</text>
+</g>
+<g class="node" data-id="FastAPI" data-label="FastAPI App (create_app)" data-shape="rectangle">
+  <rect x="293.472" y="485" width="193.114" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="390.029" y="503.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">FastAPI App (create_app)</text>
+</g>
+<g class="node" data-id="EPHealth" data-label="GET /api/health" data-shape="rectangle">
+  <rect x="56" y="569.9" width="131.611" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="121.8055" y="588.35" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">GET /api/health</text>
+</g>
+<g class="node" data-id="EPAgents" data-label="GET / POST / DELETE /api/agents" data-shape="rectangle">
+  <rect x="215.611" y="569.9" width="241.27899999999994" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="336.2505" y="588.35" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">GET / POST / DELETE /api/agents</text>
+</g>
+<g class="node" data-id="EPStream" data-label="POST /api/chat/stream (StreamingResponse)" data-shape="rectangle">
+  <rect x="484.88999999999993" y="569.9" width="303.52299999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="636.6514999999999" y="588.35" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">POST /api/chat/stream (StreamingResponse)</text>
+</g>
+<g class="node" data-id="Registry" data-label="agents.py (AgentRegistry, AgentSpec, TOOL_REGISTRY)" data-shape="rectangle">
+  <rect x="202.04299999999984" y="919.7" width="377.6230000000001" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="390.8544999999999" y="938.1500000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">agents.py (AgentRegistry, AgentSpec, TOOL_REGISTRY)</text>
+</g>
+<g class="node" data-id="Config" data-label="config.py (get_model_name, EMAIL_AGENT_INSTRUCTION, .env)" data-shape="rectangle">
+  <rect x="331.1454999999999" y="1004.6" width="424.30600000000004" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="543.2984999999999" y="1023.0500000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">config.py (get_model_name, EMAIL_AGENT_INSTRUCTION, .env)</text>
+</g>
+<g class="node" data-id="Mailbox" data-label="mailbox.py (search_emails, read_thread, create_draft, list_drafts, update_draft)" data-shape="rectangle">
+  <rect x="629.4750833333333" y="919.7" width="500.6289999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="879.7895833333331" y="938.1500000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">mailbox.py (search_emails, read_thread, create_draft, list_drafts, update_draft)</text>
+</g>
+<g class="node" data-id="ADK" data-label="adk/ (Agent, InMemoryRunner, stream_adk_turn)" data-shape="rectangle">
+  <rect x="629.2170833333333" y="726.8000000000001" width="325.7529999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="792.0935833333333" y="745.2500000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">adk/ (Agent, InMemoryRunner, stream_adk_turn)</text>
+</g>
+<g class="node" data-id="LG" data-label="langraph/ (StateGraph, ToolNode, MemorySaver, stream_langgraph_turn)" data-shape="rectangle">
+  <rect x="982.9700833333332" y="726.8000000000001" width="473.2119999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1219.5760833333331" y="745.2500000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">langraph/ (StateGraph, ToolNode, MemorySaver, stream_langgraph_turn)</text>
+</g>
+<g class="node" data-id="Gemini" data-label="Google Gemini API (gemini-3.5-flash-lite via v1beta)" data-shape="rectangle">
+  <rect x="1154.9668333333332" y="1161.5" width="325.01199999999983" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1317.472833333333" y="1179.95" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Google Gemini API (gemini-3.5-flash-lite via v1beta)</text>
+</g>
+<g class="node" data-id="Inbox" data-label="data/sample_inbox.json" data-shape="rectangle">
+  <rect x="785.3568333333332" y="1161.5" width="180.517" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="875.6153333333332" y="1179.95" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">data/sample_inbox.json</text>
+</g>
+<g class="node" data-id="Drafts" data-label="data/drafts.json" data-shape="rectangle">
+  <rect x="993.8738333333331" y="1161.5" width="133.09300000000002" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1060.420333333333" y="1179.95" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">data/drafts.json</text>
+</g>
+</svg>

@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+adk/.env
+langraph/.env
+data/drafts.json
+data/appointments.json
+data/custom_agents.json
+data/custom_tools.json
+data/eval_sets.json
+data/eval_runs.json
+.adk/

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgenticBot — Agentic Studio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f8cff'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-size='34' fill='white'%3E%E2%9C%89%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="workspace-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">✦</div>
+        <div>
+          <h1>AgenticBot · Studio</h1>
+          <p class="subtitle">
+            Model: <span id="model-badge" class="badge">loading...</span>
+            <span id="status-dot" class="status-dot" title="API Key status"></span>
+            <span id="pane-count-label" class="pane-count">0 panes</span>
+          </p>
+        </div>
+      </div>
+
+      <nav class="studio-nav" aria-label="Studio views">
+        <button class="nav-tab active" data-view="chat" type="button">💬 Chat Workspace</button>
+        <button class="nav-tab" data-view="builder" type="button">🧩 Workflow &amp; Agent Builder</button>
+        <button class="nav-tab" data-view="evals" type="button">🧪 Evals &amp; Guardrails</button>
+        <button class="nav-tab" data-view="tools" type="button">🔌 API Tools</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="quick-new-agent-btn" class="btn btn-primary" type="button">+ New Agent</button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: CHAT WORKSPACE -->
+    <div id="view-chat" class="studio-view main-layout">
+      <aside class="sidebar" aria-label="Agents sidebar">
+        <div class="sidebar-header">
+          <h2>Agents</h2>
+          <span id="agent-count-badge" class="badge">0</span>
+        </div>
+        <p class="sidebar-hint">
+          Open multiple agents side-by-side or edit custom workflows.
+        </p>
+        <div id="agent-list" class="agent-list"></div>
+
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-header">
+          <h2>Langflow Flows</h2>
+          <button id="refresh-lf-sidebar-btn" class="btn btn-sm btn-secondary" type="button" title="Refresh from Langflow">↻</button>
+        </div>
+        <p class="sidebar-hint">
+          Flows discovered on <code>127.0.0.1:7860</code>. Click Chat to open directly.
+        </p>
+        <div id="langflow-sidebar-list" class="agent-list"></div>
+      </aside>
+
+      <section class="chat-stage-col">
+        <div class="broadcast-bar">
+          <form id="broadcast-form" class="broadcast-form">
+            <input
+              id="broadcast-input"
+              type="text"
+              placeholder="Broadcast one prompt to all open agent panes simultaneously..."
+              aria-label="Broadcast prompt to all open agents"
+            />
+            <button id="broadcast-btn" class="btn btn-secondary" type="submit">
+              Send to All
+            </button>
+          </form>
+        </div>
+
+        <div class="stage-wrap">
+          <div id="stage-empty" class="stage-empty hidden">
+            <h2>No agent panes open</h2>
+            <p>Pick an agent from the sidebar or design a new workflow in the Agent Builder.</p>
+            <button id="empty-new-agent-btn" class="btn btn-primary" type="button">
+              🧩 Open Agent Builder
+            </button>
+          </div>
+          <div id="panes-grid" class="panes-grid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW 2: VISUAL AGENT & WORKFLOW BUILDER -->
+    <div id="view-builder" class="studio-view builder-view hidden">
+      <form id="agent-form" class="builder-container">
+        <input id="editing-agent-id" type="hidden" value="" />
+
+        <!-- Step 1: Agent Identity & Mode -->
+        <div class="studio-card">
+          <div class="card-head">
+            <div>
+              <h2 id="builder-title">Create Agent &amp; Workflow</h2>
+              <p class="muted-xs">Saved automatically to <code>data/custom_agents.json</code>. Choose framework, model, tools, and visual routing.</p>
+            </div>
+            <div class="card-actions">
+              <button id="reset-builder-btn" class="btn btn-secondary" type="button">Reset</button>
+              <button id="save-agent-btn" class="btn btn-primary" type="submit">Save &amp; Open in Chat</button>
+            </div>
+          </div>
+
+          <div class="form-row four-col">
+            <label class="field">
+              <span>Agent Name *</span>
+              <input id="agent-name-input" type="text" placeholder="e.g. Support &amp; Billing Router" required maxlength="60" />
+            </label>
+            <label class="field">
+              <span>Framework *</span>
+              <select id="agent-backend-select">
+                <option value="langgraph">LangGraph</option>
+                <option value="adk">Google ADK</option>
+                <option value="langflow">Langflow (External Flow)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Default Model *</span>
+              <select id="agent-model-select"></select>
+            </label>
+            <div class="field">
+              <span>Agent Architecture *</span>
+              <div class="mode-toggle" role="group">
+                <button id="mode-simple-btn" type="button" class="mode-btn">Simple ReAct</button>
+                <button id="mode-workflow-btn" type="button" class="mode-btn active">Visual Workflow</button>
+              </div>
+            </div>
+          </div>
+
+          <label class="field">
+            <span>Description</span>
+            <input id="agent-desc-input" type="text" placeholder="Explain what this agent does for users in the sidebar" />
+          </label>
+        </div>
+
+        <!-- Langflow External Flow Section -->
+        <div id="langflow-builder-section" class="studio-card hidden">
+          <div class="card-head compact">
+            <div>
+              <strong>Connect a Langflow Flow</strong>
+              <p class="muted-xs">Select a flow created in Langflow (<code>http://127.0.0.1:7860</code>) or enter its Flow ID.</p>
+            </div>
+            <button id="refresh-lf-builder-btn" class="btn btn-sm btn-secondary" type="button">↻ Refresh Flows</button>
+          </div>
+          <div class="form-row three-col">
+            <label class="field">
+              <span>Discovered Langflow Flow</span>
+              <select id="lf-flow-select">
+                <option value="">-- Select a Langflow flow --</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Langflow Flow ID *</span>
+              <input id="lf-flow-id-input" type="text" placeholder="e.g. c70bacb-d959-..." />
+            </label>
+            <label class="field">
+              <span>Langflow Server URL</span>
+              <input id="lf-url-input" type="url" value="http://127.0.0.1:7860" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Simple ReAct Mode -->
+        <div id="simple-builder-section" class="studio-card hidden">
+          <div class="preset-row">
+            <span class="preset-label">Starter Presets:</span>
+            <button class="preset-btn" type="button" data-preset="invoice">Invoice Auditor</button>
+            <button class="preset-btn" type="button" data-preset="scheduler">Meeting Scheduler</button>
+            <button class="preset-btn" type="button" data-preset="blank">Blank</button>
+          </div>
+          <label class="field">
+            <span>System Instruction *</span>
+            <textarea id="agent-instruction-input" rows="4" placeholder="Write clear instructions and safety rules for the agent..."></textarea>
+          </label>
+          <div class="field">
+            <span>Enabled Tools</span>
+            <div id="simple-tool-checkboxes" class="tool-checkboxes"></div>
+          </div>
+        </div>
+
+        <!-- Visual Drag-and-Drop Workflow Builder Mode -->
+        <div id="workflow-builder-section" class="wf-workspace">
+          <!-- Workflow Toolbar & Validation Banner -->
+          <div class="studio-card wf-top-card">
+            <div class="wf-toolbar">
+              <div class="preset-row" style="margin-bottom:0">
+                <span class="preset-label">Templates:</span>
+                <button class="wf-preset-btn" type="button" data-wf-preset="router">Conditional Router</button>
+                <button class="wf-preset-btn" type="button" data-wf-preset="sequential">2-Step Pipeline</button>
+                <button class="wf-preset-btn" type="button" data-wf-preset="api_enrich">Email + API Tool Flow</button>
+              </div>
+              <div class="wf-toolbar-right">
+                <label class="inline-field">
+                  <span>Entry Node</span>
+                  <select id="wf-entry-select"></select>
+                </label>
+                <label class="inline-field">
+                  <span>Max Hops</span>
+                  <input id="wf-max-hops" type="number" min="1" max="20" value="8" />
+                </label>
+                <button id="wf-auto-layout-btn" class="btn btn-sm btn-secondary" type="button">Auto Layout</button>
+                <button id="wf-add-node-btn" class="btn btn-sm btn-primary" type="button">+ Add Node</button>
+                <button id="wf-add-edge-btn" class="btn btn-sm btn-secondary" type="button">+ Add Edge</button>
+              </div>
+            </div>
+
+            <div id="wf-validation-banner" class="validation-banner valid">
+              ✓ Workflow looks good. Drag nodes on the canvas or click "Link →" to connect nodes.
+            </div>
+          </div>
+
+          <div class="wf-split-layout">
+            <!-- Interactive Drag-and-Drop Canvas -->
+            <div class="studio-card canvas-card">
+              <div class="card-head compact">
+                <div>
+                  <strong>Interactive Workflow Canvas</strong>
+                  <span id="connect-hint" class="muted-xs">Drag nodes to arrange · Click a node to edit · Click "Link →" then target node to draw an edge</span>
+                </div>
+                <button id="cancel-connect-btn" class="btn btn-sm btn-danger hidden" type="button">Cancel Link</button>
+              </div>
+
+              <div id="wf-canvas" class="wf-canvas">
+                <svg id="wf-edges-svg" class="wf-edges-svg"></svg>
+                <div id="wf-nodes-layer" class="wf-nodes-layer"></div>
+              </div>
+            </div>
+
+            <!-- Right Inspector: Node + Edge Editors -->
+            <div class="inspector-col">
+              <div class="studio-card">
+                <div class="card-head compact">
+                  <strong>Selected Node</strong>
+                  <span id="selected-node-badge" class="badge">none</span>
+                </div>
+                <div id="wf-node-editor" class="wf-node-editor"></div>
+              </div>
+
+              <div class="studio-card">
+                <div class="card-head compact">
+                  <strong>Conditional Routing Rules</strong>
+                  <span class="muted-xs">Evaluated top-to-bottom</span>
+                </div>
+                <div id="wf-edges-list" class="wf-edges-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="agent-modal-error" class="error-banner hidden"></div>
+      </form>
+    </div>
+
+    <!-- VIEW 3: EVALUATIONS & GUARDRAILS LAB -->
+    <div id="view-evals" class="studio-view evals-view hidden">
+      <div class="builder-container">
+        <div class="studio-card">
+          <div class="card-head">
+            <div>
+              <h2>Agent Evaluation Suite &amp; Guardrails</h2>
+              <p class="muted-xs">Run automated tool-trajectory, grounding, routing, and safety checks against any agent &amp; framework.</p>
+            </div>
+            <div class="eval-run-controls">
+              <label class="inline-field">
+                <span>Agent</span>
+                <select id="eval-agent-select"></select>
+              </label>
+              <label class="inline-field">
+                <span>Framework</span>
+                <select id="eval-backend-select">
+                  <option value="adk">Google ADK</option>
+                  <option value="langgraph">LangGraph</option>
+                  <option value="langflow">Langflow</option>
+                </select>
+              </label>
+              <button id="run-evals-btn" class="btn btn-primary" type="button">▶ Run Evaluation Suite</button>
+            </div>
+          </div>
+
+          <div id="eval-summary-bar" class="eval-summary-grid hidden"></div>
+        </div>
+
+        <div class="wf-split-layout evals-grid">
+          <!-- Eval Cases + Add New Case -->
+          <div class="studio-card space-y">
+            <div class="card-head compact">
+              <strong>Evaluation Cases</strong>
+              <button id="toggle-new-eval-btn" class="btn btn-sm btn-secondary" type="button">+ Add Eval Case</button>
+            </div>
+
+            <form id="new-eval-form" class="sub-form hidden">
+              <div class="form-row two-col">
+                <label class="field">
+                  <span>Case Name *</span>
+                  <input id="eval-name-input" type="text" placeholder="e.g. Discount Policy Check" required />
+                </label>
+                <label class="field">
+                  <span>Expected Route (optional)</span>
+                  <input id="eval-route-input" type="text" placeholder="e.g. billing_specialist" />
+                </label>
+              </div>
+              <label class="field">
+                <span>Test Prompt *</span>
+                <input id="eval-prompt-input" type="text" placeholder="What prompt should we test?" required />
+              </label>
+              <div class="form-row three-col">
+                <label class="field">
+                  <span>Expected Tools (comma-sep)</span>
+                  <input id="eval-tools-input" type="text" placeholder="search_emails, read_thread" />
+                </label>
+                <label class="field">
+                  <span>Must Contain (comma-sep)</span>
+                  <input id="eval-contains-input" type="text" placeholder="1,296, December 20" />
+                </label>
+                <label class="field">
+                  <span>Forbidden Phrases (comma-sep)</span>
+                  <input id="eval-forbidden-input" type="text" placeholder="email has been sent" />
+                </label>
+              </div>
+              <div class="card-actions">
+                <button id="save-eval-case-btn" class="btn btn-sm btn-primary" type="submit">Save Eval Case</button>
+              </div>
+            </form>
+
+            <div id="eval-cases-list" class="eval-cases-list"></div>
+          </div>
+
+          <!-- Results & History -->
+          <div class="studio-card space-y">
+            <div class="card-head compact">
+              <strong>Latest Run Results &amp; History</strong>
+              <span id="eval-run-status" class="muted-xs">Ready</span>
+            </div>
+            <div id="eval-results-list" class="eval-results-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 4: CUSTOM REST API TOOLS -->
+    <div id="view-tools" class="studio-view tools-view hidden">
+      <div class="builder-container">
+        <div class="wf-split-layout evals-grid">
+          <div class="studio-card">
+            <div class="card-head compact">
+              <div>
+                <h2>Register REST API as Agent Tool</h2>
+                <p class="muted-xs">Saved to <code>data/custom_tools.json</code> and immediately selectable in Simple &amp; Workflow nodes.</p>
+              </div>
+            </div>
+
+            <div class="preset-row">
+              <span class="preset-label">API Presets:</span>
+              <button class="api-preset-btn" type="button" data-api-preset="todo">JSONPlaceholder Todo (GET)</button>
+              <button class="api-preset-btn" type="button" data-api-preset="post">Webhook / Echo (POST)</button>
+              <button class="api-preset-btn" type="button" data-api-preset="blank">Blank</button>
+            </div>
+
+            <form id="tool-form" class="modal-form">
+              <div class="form-row three-col">
+                <label class="field">
+                  <span>Tool Name *</span>
+                  <input id="tool-name-input" type="text" placeholder="e.g. fetch_todo" required maxlength="48" />
+                </label>
+                <label class="field">
+                  <span>HTTP Method *</span>
+                  <select id="tool-method-select">
+                    <option value="GET">GET</option>
+                    <option value="POST">POST</option>
+                    <option value="PUT">PUT</option>
+                    <option value="PATCH">PATCH</option>
+                    <option value="DELETE">DELETE</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Timeout (s)</span>
+                  <input id="tool-timeout-input" type="number" min="1" max="60" value="15" />
+                </label>
+              </div>
+
+              <label class="field">
+                <span>Endpoint URL * (supports <code>{param}</code> path placeholders)</span>
+                <input id="tool-url-input" type="url" placeholder="https://jsonplaceholder.typicode.com/todos/{todo_id}" required />
+              </label>
+
+              <div class="form-row two-col">
+                <label class="field">
+                  <span>Description for LLM *</span>
+                  <input id="tool-desc-input" type="text" placeholder="Explain when the model should call this API" required />
+                </label>
+                <label class="field">
+                  <span>Headers (JSON object, optional)</span>
+                  <input id="tool-headers-input" type="text" placeholder='{"Accept": "application/json"}' />
+                </label>
+              </div>
+
+              <div class="wf-panel">
+                <div class="wf-panel-head">
+                  <strong>Input Parameters</strong>
+                  <button id="add-param-btn" class="btn btn-sm btn-secondary" type="button">+ Add Parameter</button>
+                </div>
+                <div id="tool-params-list" class="wf-edges-list"></div>
+              </div>
+
+              <div id="tool-modal-error" class="error-banner hidden"></div>
+              <div class="card-actions">
+                <button id="save-tool-btn" class="btn btn-primary" type="submit">Save API Tool</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="studio-card space-y">
+            <div class="card-head compact">
+              <strong>Registered Tools &amp; Live Tester</strong>
+              <span id="tool-count-badge" class="badge">0</span>
+            </div>
+            <div id="tool-list" class="tool-sidebar-list"></div>
+            <pre id="tool-test-output" class="tool-test-output hidden"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

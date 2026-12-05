@@ -1,0 +1,62 @@
+[
+  {
+    "id": "msg_101",
+    "thread_id": "thread_launch",
+    "from": "Priya Nair <priya.nair@acme-product.example>",
+    "to": "you@company.example",
+    "cc": ["rahul.mehta@acme-product.example"],
+    "subject": "Q4 Launch Timeline & Design Sign-off",
+    "timestamp": "2026-12-01T09:15:00+05:30",
+    "unread": false,
+    "labels": ["product", "launch"],
+    "body": "Hi,\n\nQuick update on the Q4 Mobile App v2.4 release:\n- Design freeze is scheduled for December 10.\n- QA regression starts December 12.\n- Target public launch date is December 18.\n\nCan you confirm if the onboarding copy changes from marketing will be ready before December 10?\n\nThanks,\nPriya"
+  },
+  {
+    "id": "msg_102",
+    "thread_id": "thread_launch",
+    "from": "Rahul Mehta <rahul.mehta@acme-product.example>",
+    "to": "priya.nair@acme-product.example",
+    "cc": ["you@company.example"],
+    "subject": "Re: Q4 Launch Timeline & Design Sign-off",
+    "timestamp": "2026-12-02T14:30:00+05:30",
+    "unread": true,
+    "labels": ["product", "launch"],
+    "body": "Hi Priya,\n\nEngineering is on track for the December 10 freeze, provided we receive the final onboarding copy and API rate-limit confirmation by EOD December 8.\n\n@you — could you reply with confirmation on both items so we can lock the sprint?\n\nBest,\nRahul"
+  },
+  {
+    "id": "msg_103",
+    "thread_id": "thread_invoice",
+    "from": "Billing <billing@cloudscale.example>",
+    "to": "you@company.example",
+    "cc": ["accounts@company.example"],
+    "subject": "Invoice #CS-2026-1189 for November Infrastructure",
+    "timestamp": "2026-12-03T11:05:00+05:30",
+    "unread": true,
+    "labels": ["finance", "invoice"],
+    "body": "Hello,\n\nPlease find attached Invoice #CS-2026-1189 for November cloud hosting usage.\n\n- Base cluster fee: $1,200.00\n- Extra egress overage (320 GB): $96.00\n- Total Due: $1,296.00\n- Due Date: December 20, 2026\n\nNote: If you switch to the annual reserved plan before December 15, we can apply a 15% discount starting next billing cycle.\n\nRegards,\nCloudScale Billing"
+  },
+  {
+    "id": "msg_104",
+    "thread_id": "thread_client",
+    "from": "Elena Rostova <elena@northstar-retail.example>",
+    "to": "you@company.example",
+    "cc": [],
+    "subject": "API Integration Workshop - Reschedule Request",
+    "timestamp": "2026-12-04T10:20:00+05:30",
+    "unread": true,
+    "labels": ["client", "meetings"],
+    "body": "Hi,\n\nWe had our API integration workshop scheduled for Friday, December 5 at 3:00 PM IST, but our lead architect has a conflict.\n\nWould Tuesday, December 9 at 4:00 PM IST or Wednesday, December 10 at 11:00 AM IST work for your team? Also, could you share the sandbox API docs link before the call?\n\nWarm regards,\nElena Rostova\nVP Engineering, Northstar Retail"
+  },
+  {
+    "id": "msg_105",
+    "thread_id": "thread_security",
+    "from": "Security Ops <secops@company.example>",
+    "to": "all-staff@company.example",
+    "cc": [],
+    "subject": "Reminder: Quarterly Access Review due December 12",
+    "timestamp": "2026-12-04T16:00:00+05:30",
+    "unread": false,
+    "labels": ["security", "internal"],
+    "body": "Team,\n\nPlease complete your Q4 GitHub and cloud IAM access review in the internal portal by Friday, December 12, 5:00 PM IST. Unused service tokens will be rotated automatically on December 15.\n\nThank you,\nSecOps"
+  }
+]

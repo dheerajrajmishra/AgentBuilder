@@ -1,0 +1,406 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2302.4754999999996 2063.45" width="2302.4754999999996" height="2063.45" style="--bg:#18181B;--fg:#F4F4F5;--line:#71717A;--muted:#A1A1AA;--surface:#27272A;--border:#3F3F46;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="seq-arrow" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" />
+  </marker>
+  <marker id="seq-arrow-open" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polyline points="0 0, 8 2.5, 0 5" fill="none" stroke="var(--_arrow)" stroke-width="1" />
+  </marker>
+</defs>
+<line class="lifeline" data-actor="U" x1="70" y1="92.45" x2="70" y2="2033.4499999999998" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="UI" x1="336.61800000000005" y1="70" x2="336.61800000000005" y2="2033.4499999999998" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="API" x1="745.7959999999999" y1="70" x2="745.7959999999999" y2="2033.4499999999998" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="Reg" x1="1068.8439999999998" y1="70" x2="1068.8439999999998" y2="2033.4499999999998" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="ADK" x1="1326.1915" y1="70" x2="1326.1915" y2="2033.4499999999998" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="LG" x1="1576.87" y1="70" x2="1576.87" y2="2033.4499999999998" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="LLM" x1="1889.2259999999999" y1="70" x2="1889.2259999999999" y2="2033.4499999999998" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="Tools" x1="2154.7245" y1="70" x2="2154.7245" y2="2033.4499999999998" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<g class="block" data-type="loop" data-label="Partial text chunks">
+  <rect x="229.61500000000007" y="1110.45" width="1777.3584999999998" height="140" rx="0" ry="0" fill="none" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="229.61500000000007" y="1110.45" width="167" height="20" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="237.61500000000007" y="1120.45" font-size="11" font-weight="600" fill="var(--_text-sec)" dy="3.8499999999999996">loop [Partial text chunks]</text>
+</g>
+<g class="block" data-type="loop" data-label="Streamed AIMessageChunks">
+  <rect x="229.61500000000007" y="1833.45" width="1777.3584999999998" height="140" rx="0" ry="0" fill="none" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="229.61500000000007" y="1833.45" width="231" height="20" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="237.61500000000007" y="1843.45" font-size="11" font-weight="600" fill="var(--_text-sec)" dy="3.8499999999999996">loop [Streamed AIMessageChunks]</text>
+</g>
+<g class="message" data-from="UI" data-to="API" data-label="GET /api/health &amp; GET /api/agents" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="1">
+  <line x1="336.61800000000005" y1="112.45" x2="745.7959999999999" y2="112.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="450.707" y="94.3" width="181" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="541.207" y="102.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">GET /api/health &amp; GET /api/agents</text>
+  <circle class="sequence-number" cx="336.61800000000005" cy="112.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="336.61800000000005" y="112.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">1</text>
+</g>
+<g class="message" data-from="API" data-to="Reg" data-label="list_agents()" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="2">
+  <line x1="745.7959999999999" y1="152.45" x2="1068.8439999999998" y2="152.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="871.8199999999999" y="134.29999999999998" width="71" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="907.3199999999999" y="142.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">list_agents()</text>
+  <circle class="sequence-number" cx="745.7959999999999" cy="152.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="745.7959999999999" y="152.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">2</text>
+</g>
+<g class="message" data-from="Reg" data-to="API" data-label="3 built-in AgentSpecs + TOOL_METADATA" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="3">
+  <line x1="1068.8439999999998" y1="192.45" x2="745.7959999999999" y2="192.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="792.8199999999999" y="174.29999999999998" width="229" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="907.3199999999999" y="182.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">3 built-in AgentSpecs + TOOL_METADATA</text>
+  <circle class="sequence-number" cx="1068.8439999999998" cy="192.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1068.8439999999998" y="192.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">3</text>
+</g>
+<g class="message" data-from="API" data-to="UI" data-label="JSON agents, tools, model, configured status" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="4">
+  <line x1="745.7959999999999" y1="232.45" x2="336.61800000000005" y2="232.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="423.707" y="214.29999999999998" width="235" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="541.207" y="222.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">JSON agents, tools, model, configured status</text>
+  <circle class="sequence-number" cx="745.7959999999999" cy="232.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="745.7959999999999" y="232.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">4</text>
+</g>
+<g class="message" data-from="UI" data-to="UI" data-label="Open Email Assistant (ADK) &amp; Inbox Triage (LangGraph) panes" data-line-style="solid" data-arrow-head="filled" data-self="true" data-step="5">
+  <polyline points="336.61800000000005,272.45 366.61800000000005,272.45 366.61800000000005,292.45 336.61800000000005,292.45" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="371.61800000000005" y="274.3" width="327" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="374.61800000000005" y="282.45" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Open Email Assistant (ADK) &amp; Inbox Triage (LangGraph) panes</text>
+  <circle class="sequence-number" cx="336.61800000000005" cy="272.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="336.61800000000005" y="272.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">5</text>
+</g>
+<g class="message" data-from="U" data-to="UI" data-label="Fill Name, Backend, Instructions, Tools &amp; Submit" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="6">
+  <line x1="70" y1="357.45" x2="336.61800000000005" y2="357.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="77.80900000000003" y="339.3" width="251" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="203.30900000000003" y="347.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Fill Name, Backend, Instructions, Tools &amp; Submit</text>
+  <circle class="sequence-number" cx="70" cy="357.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="70" y="357.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">6</text>
+</g>
+<g class="message" data-from="UI" data-to="API" data-label="POST /api/agents" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="7">
+  <line x1="336.61800000000005" y1="397.45" x2="745.7959999999999" y2="397.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="491.707" y="379.3" width="99" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="541.207" y="387.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">POST /api/agents</text>
+  <circle class="sequence-number" cx="336.61800000000005" cy="397.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="336.61800000000005" y="397.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">7</text>
+</g>
+<g class="message" data-from="API" data-to="Reg" data-label="create(name, description, instruction, backend, model, tools)" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="8">
+  <line x1="745.7959999999999" y1="437.45" x2="1068.8439999999998" y2="437.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="750.8199999999999" y="419.3" width="313" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="907.3199999999999" y="427.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">create(name, description, instruction, backend, model, tools)</text>
+  <circle class="sequence-number" cx="745.7959999999999" cy="437.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="745.7959999999999" y="437.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">8</text>
+</g>
+<g class="message" data-from="Reg" data-to="API" data-label="New AgentSpec" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="9">
+  <line x1="1068.8439999999998" y1="477.45" x2="745.7959999999999" y2="477.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="862.3199999999999" y="459.3" width="90" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="907.3199999999999" y="467.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">New AgentSpec</text>
+  <circle class="sequence-number" cx="1068.8439999999998" cy="477.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1068.8439999999998" y="477.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">9</text>
+</g>
+<g class="message" data-from="API" data-to="UI" data-label="201 Created (AgentSpec JSON)" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="10">
+  <line x1="745.7959999999999" y1="517.45" x2="336.61800000000005" y2="517.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="457.707" y="499.30000000000007" width="167" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="541.207" y="507.45000000000005" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">201 Created (AgentSpec JSON)</text>
+  <circle class="sequence-number" cx="745.7959999999999" cy="517.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="745.7959999999999" y="517.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">10</text>
+</g>
+<g class="message" data-from="UI" data-to="UI" data-label="Add card to sidebar &amp; open new pane on screen" data-line-style="solid" data-arrow-head="filled" data-self="true" data-step="11">
+  <polyline points="336.61800000000005,557.45 366.61800000000005,557.45 366.61800000000005,577.45 336.61800000000005,577.45" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="371.61800000000005" y="559.3000000000001" width="252" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="374.61800000000005" y="567.45" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Add card to sidebar &amp; open new pane on screen</text>
+  <circle class="sequence-number" cx="336.61800000000005" cy="557.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="336.61800000000005" y="557.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">11</text>
+</g>
+<g class="message" data-from="U" data-to="UI" data-label="Send prompt in ADK pane" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="12">
+  <line x1="70" y1="642.45" x2="336.61800000000005" y2="642.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="134.30900000000003" y="624.3000000000001" width="138" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="203.30900000000003" y="632.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Send prompt in ADK pane</text>
+  <circle class="sequence-number" cx="70" cy="642.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="70" y="642.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">12</text>
+</g>
+<g class="message" data-from="UI" data-to="API" data-label="POST /api/chat/stream (message, backend=&quot;adk&quot;, agent_id, session_id)" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="13">
+  <line x1="336.61800000000005" y1="682.45" x2="745.7959999999999" y2="682.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="354.207" y="664.3000000000001" width="374" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="541.207" y="672.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">POST /api/chat/stream (message, backend=&quot;adk&quot;, agent_id, session_id)</text>
+  <circle class="sequence-number" cx="336.61800000000005" cy="682.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="336.61800000000005" y="682.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">13</text>
+</g>
+<g class="message" data-from="API" data-to="Reg" data-label="get(agent_id) &amp; resolve_tools()" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="14">
+  <line x1="745.7959999999999" y1="722.45" x2="1068.8439999999998" y2="722.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="825.3199999999999" y="704.3000000000001" width="164" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="907.3199999999999" y="712.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">get(agent_id) &amp; resolve_tools()</text>
+  <circle class="sequence-number" cx="745.7959999999999" cy="722.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="745.7959999999999" y="722.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">14</text>
+</g>
+<g class="message" data-from="API" data-to="UI" data-label="SSE event: start" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="15">
+  <line x1="745.7959999999999" y1="762.45" x2="336.61800000000005" y2="762.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="495.707" y="744.3000000000001" width="91" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="541.207" y="752.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">SSE event: start</text>
+  <circle class="sequence-number" cx="745.7959999999999" cy="762.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="745.7959999999999" y="762.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">15</text>
+</g>
+<g class="message" data-from="API" data-to="ADK" data-label="stream_adk_turn(runner, user_id, session_id, prompt)" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="16">
+  <line x1="745.7959999999999" y1="802.45" x2="1326.1915" y2="802.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="892.4937499999999" y="784.3000000000001" width="287" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1035.9937499999999" y="792.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">stream_adk_turn(runner, user_id, session_id, prompt)</text>
+  <circle class="sequence-number" cx="745.7959999999999" cy="802.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="745.7959999999999" y="802.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">16</text>
+</g>
+<g class="message" data-from="ADK" data-to="LLM" data-label="generate_content_stream (system instruction, history, tool schemas)" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="17">
+  <line x1="1326.1915" y1="842.45" x2="1889.2259999999999" y2="842.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="1429.2087499999998" y="824.3000000000001" width="357" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1607.7087499999998" y="832.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">generate_content_stream (system instruction, history, tool schemas)</text>
+  <circle class="sequence-number" cx="1326.1915" cy="842.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1326.1915" y="842.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">17</text>
+</g>
+<g class="message" data-from="LLM" data-to="ADK" data-label="function_call (e.g. search_emails)" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="18">
+  <line x1="1889.2259999999999" y1="882.45" x2="1326.1915" y2="882.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="1517.7087499999998" y="864.3000000000001" width="180" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1607.7087499999998" y="872.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">function_call (e.g. search_emails)</text>
+  <circle class="sequence-number" cx="1889.2259999999999" cy="882.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1889.2259999999999" y="882.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">18</text>
+</g>
+<g class="message" data-from="ADK" data-to="Tools" data-label="Execute Python tool function" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="19">
+  <line x1="1326.1915" y1="922.45" x2="2154.7245" y2="922.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="1663.9579999999999" y="904.3000000000001" width="153" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1740.4579999999999" y="912.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Execute Python tool function</text>
+  <circle class="sequence-number" cx="1326.1915" cy="922.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1326.1915" y="922.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">19</text>
+</g>
+<g class="message" data-from="Tools" data-to="ADK" data-label="JSON result from data/sample_inbox.json" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="20">
+  <line x1="2154.7245" y1="962.45" x2="1326.1915" y2="962.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="1630.4579999999999" y="944.3000000000001" width="220" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1740.4579999999999" y="952.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">JSON result from data/sample_inbox.json</text>
+  <circle class="sequence-number" cx="2154.7245" cy="962.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="2154.7245" y="962.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">20</text>
+</g>
+<g class="message" data-from="ADK" data-to="API" data-label="tool_call &amp; tool_result events" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="21">
+  <line x1="1326.1915" y1="1002.45" x2="745.7959999999999" y2="1002.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="958.9937499999999" y="984.3000000000001" width="154" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1035.9937499999999" y="992.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">tool_call &amp; tool_result events</text>
+  <circle class="sequence-number" cx="1326.1915" cy="1002.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1326.1915" y="1002.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">21</text>
+</g>
+<g class="message" data-from="API" data-to="UI" data-label="SSE event: tool_call, SSE event: tool_result" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="22">
+  <line x1="745.7959999999999" y1="1042.45" x2="336.61800000000005" y2="1042.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="426.707" y="1024.3" width="229" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="541.207" y="1032.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">SSE event: tool_call, SSE event: tool_result</text>
+  <circle class="sequence-number" cx="745.7959999999999" cy="1042.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="745.7959999999999" y="1042.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">22</text>
+</g>
+<g class="message" data-from="ADK" data-to="LLM" data-label="generate_content_stream (with function_response)" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="23">
+  <line x1="1326.1915" y1="1082.45" x2="1889.2259999999999" y2="1082.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="1472.7087499999998" y="1064.3" width="270" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1607.7087499999998" y="1072.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">generate_content_stream (with function_response)</text>
+  <circle class="sequence-number" cx="1326.1915" cy="1082.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1326.1915" y="1082.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">23</text>
+</g>
+<g class="message" data-from="LLM" data-to="ADK" data-label="event.partial=True text delta" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="24">
+  <line x1="1889.2259999999999" y1="1150.45" x2="1326.1915" y2="1150.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="1531.7087499999998" y="1132.3" width="152" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1607.7087499999998" y="1140.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">event.partial=True text delta</text>
+  <circle class="sequence-number" cx="1889.2259999999999" cy="1150.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1889.2259999999999" y="1150.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">24</text>
+</g>
+<g class="message" data-from="ADK" data-to="API" data-label="token event" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="25">
+  <line x1="1326.1915" y1="1190.45" x2="745.7959999999999" y2="1190.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="1001.9937499999999" y="1172.3" width="68" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1035.9937499999999" y="1180.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">token event</text>
+  <circle class="sequence-number" cx="1326.1915" cy="1190.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1326.1915" y="1190.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">25</text>
+</g>
+<g class="message" data-from="API" data-to="UI" data-label="SSE event: token (appended live to bubble)" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="26">
+  <line x1="745.7959999999999" y1="1230.45" x2="336.61800000000005" y2="1230.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="428.707" y="1212.3" width="225" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="541.207" y="1220.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">SSE event: token (appended live to bubble)</text>
+  <circle class="sequence-number" cx="745.7959999999999" cy="1230.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="745.7959999999999" y="1230.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">26</text>
+</g>
+<g class="message" data-from="API" data-to="UI" data-label="SSE event: done" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="27">
+  <line x1="745.7959999999999" y1="1270.45" x2="336.61800000000005" y2="1270.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="494.707" y="1252.3" width="93" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="541.207" y="1260.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">SSE event: done</text>
+  <circle class="sequence-number" cx="745.7959999999999" cy="1270.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="745.7959999999999" y="1270.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">27</text>
+</g>
+<g class="message" data-from="U" data-to="UI" data-label="Send prompt in LangGraph pane (or Broadcast)" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="28">
+  <line x1="70" y1="1325.45" x2="336.61800000000005" y2="1325.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="77.80900000000003" y="1307.3" width="251" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="203.30900000000003" y="1315.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Send prompt in LangGraph pane (or Broadcast)</text>
+  <circle class="sequence-number" cx="70" cy="1325.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="70" y="1325.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">28</text>
+</g>
+<g class="message" data-from="UI" data-to="API" data-label="POST /api/chat/stream (message, backend=&quot;langgraph&quot;, agent_id, session_id)" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="29">
+  <line x1="336.61800000000005" y1="1365.45" x2="745.7959999999999" y2="1365.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="337.207" y="1347.3" width="408" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="541.207" y="1355.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">POST /api/chat/stream (message, backend=&quot;langgraph&quot;, agent_id, session_id)</text>
+  <circle class="sequence-number" cx="336.61800000000005" cy="1365.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="336.61800000000005" y="1365.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">29</text>
+</g>
+<g class="message" data-from="API" data-to="UI" data-label="SSE event: start" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="30">
+  <line x1="745.7959999999999" y1="1405.45" x2="336.61800000000005" y2="1405.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="495.707" y="1387.3" width="91" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="541.207" y="1395.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">SSE event: start</text>
+  <circle class="sequence-number" cx="745.7959999999999" cy="1405.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="745.7959999999999" y="1405.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">30</text>
+</g>
+<g class="message" data-from="API" data-to="LG" data-label="stream_langgraph_turn(graph, prompt, thread_id=session_id)" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="31">
+  <line x1="745.7959999999999" y1="1445.45" x2="1576.87" y2="1445.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="997.8329999999999" y="1427.3" width="327" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1161.3329999999999" y="1435.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">stream_langgraph_turn(graph, prompt, thread_id=session_id)</text>
+  <circle class="sequence-number" cx="745.7959999999999" cy="1445.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="745.7959999999999" y="1445.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">31</text>
+</g>
+<g class="message" data-from="LG" data-to="LLM" data-label="agent node invokes ChatGoogleGenerativeAI.bind_tools()" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="32">
+  <line x1="1576.87" y1="1485.45" x2="1889.2259999999999" y2="1485.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="1582.0479999999998" y="1467.3" width="302" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1733.0479999999998" y="1475.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">agent node invokes ChatGoogleGenerativeAI.bind_tools()</text>
+  <circle class="sequence-number" cx="1576.87" cy="1485.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1576.87" y="1485.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">32</text>
+</g>
+<g class="message" data-from="LLM" data-to="LG" data-label="AIMessageChunk with tool_calls" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="33">
+  <line x1="1889.2259999999999" y1="1525.45" x2="1576.87" y2="1525.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="1645.5479999999998" y="1507.3" width="175" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1733.0479999999998" y="1515.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">AIMessageChunk with tool_calls</text>
+  <circle class="sequence-number" cx="1889.2259999999999" cy="1525.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1889.2259999999999" y="1525.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">33</text>
+</g>
+<g class="message" data-from="LG" data-to="API" data-label="tool_call event" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="34">
+  <line x1="1576.87" y1="1565.45" x2="745.7959999999999" y2="1565.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="1120.3329999999999" y="1547.3" width="82" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1161.3329999999999" y="1555.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">tool_call event</text>
+  <circle class="sequence-number" cx="1576.87" cy="1565.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1576.87" y="1565.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">34</text>
+</g>
+<g class="message" data-from="API" data-to="UI" data-label="SSE event: tool_call" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="35">
+  <line x1="745.7959999999999" y1="1605.45" x2="336.61800000000005" y2="1605.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="486.207" y="1587.3" width="110" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="541.207" y="1595.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">SSE event: tool_call</text>
+  <circle class="sequence-number" cx="745.7959999999999" cy="1605.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="745.7959999999999" y="1605.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">35</text>
+</g>
+<g class="message" data-from="LG" data-to="Tools" data-label="ToolNode executes tool" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="36">
+  <line x1="1576.87" y1="1645.45" x2="2154.7245" y2="1645.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="1800.7972499999998" y="1627.3" width="130" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1865.7972499999998" y="1635.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">ToolNode executes tool</text>
+  <circle class="sequence-number" cx="1576.87" cy="1645.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1576.87" y="1645.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">36</text>
+</g>
+<g class="message" data-from="Tools" data-to="LG" data-label="ToolMessage result" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="37">
+  <line x1="2154.7245" y1="1685.45" x2="1576.87" y2="1685.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="1809.2972499999998" y="1667.3" width="113" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1865.7972499999998" y="1675.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">ToolMessage result</text>
+  <circle class="sequence-number" cx="2154.7245" cy="1685.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="2154.7245" y="1685.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">37</text>
+</g>
+<g class="message" data-from="LG" data-to="API" data-label="tool_result event" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="38">
+  <line x1="1576.87" y1="1725.45" x2="745.7959999999999" y2="1725.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="1114.3329999999999" y="1707.3" width="94" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1161.3329999999999" y="1715.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">tool_result event</text>
+  <circle class="sequence-number" cx="1576.87" cy="1725.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1576.87" y="1725.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">38</text>
+</g>
+<g class="message" data-from="API" data-to="UI" data-label="SSE event: tool_result" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="39">
+  <line x1="745.7959999999999" y1="1765.45" x2="336.61800000000005" y2="1765.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="480.207" y="1747.3" width="122" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="541.207" y="1755.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">SSE event: tool_result</text>
+  <circle class="sequence-number" cx="745.7959999999999" cy="1765.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="745.7959999999999" y="1765.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">39</text>
+</g>
+<g class="message" data-from="LG" data-to="LLM" data-label="agent node synthesizes final answer" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="40">
+  <line x1="1576.87" y1="1805.45" x2="1889.2259999999999" y2="1805.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="1635.5479999999998" y="1787.3" width="195" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1733.0479999999998" y="1795.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">agent node synthesizes final answer</text>
+  <circle class="sequence-number" cx="1576.87" cy="1805.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1576.87" y="1805.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">40</text>
+</g>
+<g class="message" data-from="LLM" data-to="LG" data-label="text delta chunk" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="41">
+  <line x1="1889.2259999999999" y1="1873.45" x2="1576.87" y2="1873.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="1689.0479999999998" y="1855.3" width="88" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1733.0479999999998" y="1863.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">text delta chunk</text>
+  <circle class="sequence-number" cx="1889.2259999999999" cy="1873.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1889.2259999999999" y="1873.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">41</text>
+</g>
+<g class="message" data-from="LG" data-to="API" data-label="token event" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="42">
+  <line x1="1576.87" y1="1913.45" x2="745.7959999999999" y2="1913.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="1127.3329999999999" y="1895.3" width="68" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1161.3329999999999" y="1903.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">token event</text>
+  <circle class="sequence-number" cx="1576.87" cy="1913.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1576.87" y="1913.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">42</text>
+</g>
+<g class="message" data-from="API" data-to="UI" data-label="SSE event: token (appended live to bubble)" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="43">
+  <line x1="745.7959999999999" y1="1953.45" x2="336.61800000000005" y2="1953.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="428.707" y="1935.3" width="225" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="541.207" y="1943.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">SSE event: token (appended live to bubble)</text>
+  <circle class="sequence-number" cx="745.7959999999999" cy="1953.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="745.7959999999999" y="1953.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">43</text>
+</g>
+<g class="message" data-from="API" data-to="UI" data-label="SSE event: done" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="44">
+  <line x1="745.7959999999999" y1="1993.45" x2="336.61800000000005" y2="1993.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="494.707" y="1975.3" width="93" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="541.207" y="1983.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">SSE event: done</text>
+  <circle class="sequence-number" cx="745.7959999999999" cy="1993.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="745.7959999999999" y="1993.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">44</text>
+</g>
+<g class="note" data-position="over" data-actors="U,Reg">
+  <polygon points="456.2109999999999,310.45 676.6329999999999,310.45 682.6329999999999,316.45 682.6329999999999,333.45 456.2109999999999,333.45" fill="var(--bg)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <polygon points="676.6329999999999,310.45 682.6329999999999,316.45 676.6329999999999,316.45" fill="var(--_inner-stroke)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="569.4219999999999" y="321.95" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Adding a Custom Agent (+ Add Agent Modal)</text>
+</g>
+<g class="note" data-position="over" data-actors="U,Tools">
+  <polygon points="1007.76425,595.45 1210.9602499999999,595.45 1216.9602499999999,601.45 1216.9602499999999,618.45 1007.76425,618.45" fill="var(--bg)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <polygon points="1210.9602499999999,595.45 1216.9602499999999,601.45 1210.9602499999999,601.45" fill="var(--_inner-stroke)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1112.36225" y="606.95" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Streaming Chat Turn (Google ADK Path)</text>
+</g>
+<g class="note" data-position="over" data-actors="U,Tools">
+  <polygon points="1008.6552499999999,1278.45 1210.06925,1278.45 1216.06925,1284.45 1216.06925,1301.45 1008.6552499999999,1301.45" fill="var(--bg)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <polygon points="1210.06925,1278.45 1216.06925,1284.45 1210.06925,1284.45" fill="var(--_inner-stroke)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1112.36225" y="1289.95" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Streaming Chat Turn (LangGraph Path)</text>
+</g>
+<g class="actor" data-id="U" data-label="User" data-type="actor">
+  <g transform="translate(52,32) scale(1.5)">
+    <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" fill="none" stroke="var(--_line)" stroke-width="0.6666666666666666" />
+    <path d="M15 10C15 11.6569 13.6569 13 12 13C10.3431 13 9 11.6569 9 10C9 8.34315 10.3431 7 12 7C13.6569 7 15 8.34315 15 10Z" fill="none" stroke="var(--_line)" stroke-width="0.6666666666666666" />
+    <path d="M5.62842 18.3563C7.08963 17.0398 9.39997 16 12 16C14.6 16 16.9104 17.0398 18.3716 18.3563" fill="none" stroke="var(--_line)" stroke-width="0.6666666666666666" />
+  </g>
+  <text x="70" y="84" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">User</text>
+</g>
+<g class="actor" data-id="UI" data-label="Browser UI (ui/static/app.js)" data-type="participant">
+  <rect x="239.61500000000007" y="30" width="194.00599999999997" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="336.61800000000005" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Browser UI (ui/static/app.js)</text>
+</g>
+<g class="actor" data-id="API" data-label="FastAPI Server (ui/server.py)" data-type="participant">
+  <rect x="641.0124999999999" y="30" width="209.56699999999998" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="745.7959999999999" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">FastAPI Server (ui/server.py)</text>
+</g>
+<g class="actor" data-id="Reg" data-label="AgentRegistry (shared/agents.py)" data-type="participant">
+  <rect x="952.5749999999998" y="30" width="232.53799999999998" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1068.8439999999998" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">AgentRegistry (shared/agents.py)</text>
+</g>
+<g class="actor" data-id="ADK" data-label="ADK Runner (adk/runner.py)" data-type="participant">
+  <rect x="1225.1129999999998" y="30" width="202.15699999999995" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1326.1915" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">ADK Runner (adk/runner.py)</text>
+</g>
+<g class="actor" data-id="LG" data-label="LangGraph (langraph/agent.py)" data-type="participant">
+  <rect x="1467.27" y="30" width="219.19999999999996" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1576.87" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">LangGraph (langraph/agent.py)</text>
+</g>
+<g class="actor" data-id="LLM" data-label="Gemini API (gemini-3.5-flash-lite)" data-type="participant">
+  <rect x="1781.4785" y="30" width="215.49499999999992" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1889.2259999999999" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Gemini API (gemini-3.5-flash-lite)</text>
+</g>
+<g class="actor" data-id="Tools" data-label="Mailbox Tools (shared/mailbox.py)" data-type="participant">
+  <rect x="2036.9734999999998" y="30" width="235.50199999999995" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="2154.7245" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Mailbox Tools (shared/mailbox.py)</text>
+</g>
+</svg>

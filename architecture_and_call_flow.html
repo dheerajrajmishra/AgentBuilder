@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgenticBot — Colorful Architecture &amp; Call Flow</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-4 sm:p-6">
+  <div class="max-w-6xl mx-auto space-y-5 min-w-0">
+
+    <!-- Header -->
+    <header class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-600 text-white">Multi-Agent Studio</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-600 text-white">SSE Streaming</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-violet-600 text-white">ADK + LangGraph</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">AgenticBot — Architecture &amp; Call Flow</h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+            Interactive visual guide to how the Browser UI, FastAPI SSE server, Shared Registry/Tools, Google ADK, LangGraph, and Gemini API connect.
+          </p>
+        </div>
+
+        <!-- Tabs -->
+        <nav class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap p-1 rounded-xl bg-[var(--background)] border border-[var(--border)]" aria-label="Views">
+          <button data-tab="arch" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white transition">
+            1. Architecture Map
+          </button>
+          <button data-tab="flow" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">
+            2. Animated Call Flow
+          </button>
+          <button data-tab="sse" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">
+            3. SSE &amp; Graph Loop
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- TAB 1: ARCHITECTURE MAP -->
+    <section id="tab-arch" class="tab-panel space-y-4">
+      <!-- Legend -->
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="text-[var(--muted-foreground)] font-medium mr-1">Layers:</span>
+        <span class="px-2.5 py-1 rounded-lg bg-cyan-600 text-white font-semibold">Browser UI</span>
+        <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-semibold">FastAPI SSE Server</span>
+        <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-semibold">Shared Core &amp; Tools</span>
+        <span class="px-2.5 py-1 rounded-lg bg-amber-600 text-white font-semibold">Google ADK</span>
+        <span class="px-2.5 py-1 rounded-lg bg-violet-600 text-white font-semibold">LangGraph</span>
+        <span class="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-semibold">Gemini LLM &amp; Data</span>
+        <span class="text-[var(--muted-foreground)] ml-auto">Click any component below to inspect files &amp; symbols</span>
+      </div>
+
+      <!-- Colorful Interactive SVG Diagram -->
+      <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3 sm:p-4 overflow-x-auto">
+        <svg viewBox="0 0 1040 590" class="w-full min-w-[760px] h-auto select-none" role="img" aria-label="AgenticBot Colorful Architecture Diagram">
+          <defs>
+            <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0891b2" />
+            </marker>
+            <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5" />
+            </marker>
+            <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+            </marker>
+            <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed" />
+            </marker>
+            <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+            </marker>
+            <marker id="arrow-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48" />
+            </marker>
+          </defs>
+
+          <!-- Layer Backgrounds -->
+          <rect x="16" y="16" width="1008" height="106" rx="16" fill="rgba(8, 145, 178, 0.08)" stroke="#0891b2" stroke-width="1.5" stroke-dasharray="6 4" />
+          <text x="32" y="38" font-size="12" font-weight="700" fill="#0891b2">PRESENTATION LAYER — ui/static/ &amp; run_agent.py</text>
+
+          <rect x="16" y="146" width="1008" height="114" rx="16" fill="rgba(79, 70, 229, 0.08)" stroke="#4f46e5" stroke-width="1.5" stroke-dasharray="6 4" />
+          <text x="32" y="168" font-size="12" font-weight="700" fill="#4f46e5">API &amp; STREAMING ORCHESTRATION — ui/server.py</text>
+
+          <rect x="16" y="284" width="668" height="142" rx="16" fill="rgba(124, 58, 237, 0.07)" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="6 4" />
+          <text x="32" y="306" font-size="12" font-weight="700" fill="#7c3aed">AGENT EXECUTION BACKENDS — adk/ &amp; langraph/</text>
+
+          <rect x="704" y="284" width="320" height="142" rx="16" fill="rgba(5, 150, 105, 0.08)" stroke="#059669" stroke-width="1.5" stroke-dasharray="6 4" />
+          <text x="720" y="306" font-size="12" font-weight="700" fill="#059669">SHARED REGISTRY &amp; CONFIG</text>
+
+          <rect x="16" y="450" width="1008" height="122" rx="16" fill="rgba(225, 29, 72, 0.07)" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="6 4" />
+          <text x="32" y="472" font-size="12" font-weight="700" fill="#e11d48">LLM, TOOL EXECUTION &amp; LOCAL DATA STORE</text>
+
+          <!-- Connectors -->
+          <!-- Browser -> FastAPI -->
+          <path d="M 270 108 L 270 176" stroke="#0891b2" stroke-width="2.5" marker-end="url(#arrow-cyan)" />
+          <text x="280" y="140" font-size="12" font-weight="600" fill="#0891b2">REST + fetch() SSE</text>
+
+          <!-- CLI -> FastAPI / Backends -->
+          <path d="M 855 108 L 855 142 L 625 142 L 625 176" stroke="#4f46e5" stroke-width="2" marker-end="url(#arrow-indigo)" />
+          <text x="640" y="136" font-size="12" font-weight="600" fill="#4f46e5">--backend ui</text>
+
+          <!-- FastAPI -> Registry -->
+          <path d="M 650 214 L 722 214 L 722 318" stroke="#059669" stroke-width="2.5" marker-end="url(#arrow-emerald)" />
+          <text x="662" y="206" font-size="12" font-weight="600" fill="#059669">AgentRegistry</text>
+
+          <!-- FastAPI -> ADK -->
+          <path d="M 220 246 L 220 318" stroke="#d97706" stroke-width="2.5" marker-end="url(#arrow-amber)" />
+          <text x="72" y="274" font-size="12" font-weight="600" fill="#d97706">stream_adk_turn()</text>
+
+          <!-- FastAPI -> LangGraph -->
+          <path d="M 480 246 L 480 318" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arrow-violet)" />
+          <text x="492" y="274" font-size="12" font-weight="600" fill="#7c3aed">stream_langgraph_turn()</text>
+
+          <!-- ADK -> Gemini -->
+          <path d="M 160 412 L 160 484" stroke="#e11d48" stroke-width="2.5" marker-end="url(#arrow-rose)" />
+          <text x="44" y="443" font-size="12" font-weight="600" fill="#e11d48">google-genai SSE</text>
+
+          <!-- LangGraph -> Gemini -->
+          <path d="M 420 412 L 420 442 L 265 442 L 265 484" stroke="#e11d48" stroke-width="2.5" marker-end="url(#arrow-rose)" />
+          <text x="278" y="438" font-size="12" font-weight="600" fill="#e11d48">langchain-google-genai</text>
+
+          <!-- ADK & LangGraph -> Mailbox Tools -->
+          <path d="M 275 412 L 275 462 L 515 462 L 515 484" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-emerald)" />
+          <path d="M 545 412 L 545 484" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-emerald)" />
+
+          <!-- Mailbox Tools -> JSON Store -->
+          <path d="M 702 522 L 748 522" stroke="#e11d48" stroke-width="2.5" marker-end="url(#arrow-rose)" />
+
+          <!-- Clickable Nodes -->
+          <!-- 1. Browser UI -->
+          <g class="arch-node cursor-pointer" data-node="browser">
+            <rect x="36" y="50" width="468" height="58" rx="12" fill="#0891b2" />
+            <text x="54" y="74" font-size="14" font-weight="700" fill="#ffffff">Multi-Agent Browser Workspace (ui/static/)</text>
+            <text x="54" y="94" font-size="12" fill="#e0f2fe">Sidebar + Multi-Pane Grid + Add Agent Modal + Broadcast Bar</text>
+          </g>
+
+          <!-- 2. CLI Launcher -->
+          <g class="arch-node cursor-pointer" data-node="launcher">
+            <rect x="706" y="50" width="298" height="58" rx="12" fill="#0284c7" />
+            <text x="724" y="74" font-size="14" font-weight="700" fill="#ffffff">Unified Launcher (run_agent.py)</text>
+            <text x="724" y="94" font-size="12" fill="#e0f2fe">--backend adk | langgraph | ui</text>
+          </g>
+
+          <!-- 3. FastAPI Server -->
+          <g class="arch-node cursor-pointer" data-node="server">
+            <rect x="36" y="182" width="614" height="64" rx="12" fill="#4f46e5" />
+            <text x="54" y="206" font-size="14" font-weight="700" fill="#ffffff">FastAPI Streaming Server (ui/server.py)</text>
+            <text x="54" y="226" font-size="12" fill="#e0e7ff">GET /api/agents  |  POST /api/agents  |  DELETE /api/agents/{id}  |  POST /api/chat/stream</text>
+          </g>
+
+          <!-- 4. Google ADK -->
+          <g class="arch-node cursor-pointer" data-node="adk">
+            <rect x="36" y="320" width="296" height="92" rx="12" fill="#d97706" />
+            <text x="54" y="346" font-size="14" font-weight="700" fill="#ffffff">Google ADK (adk/)</text>
+            <text x="54" y="366" font-size="12" fill="#fef3c7">Agent + InMemoryRunner</text>
+            <text x="54" y="384" font-size="12" fill="#fef3c7">RunConfig(StreamingMode.SSE)</text>
+            <text x="54" y="402" font-size="12" fill="#fef3c7">Partial tokens + function calls</text>
+          </g>
+
+          <!-- 5. LangGraph -->
+          <g class="arch-node cursor-pointer" data-node="langgraph">
+            <rect x="358" y="320" width="306" height="92" rx="12" fill="#7c3aed" />
+            <text x="376" y="346" font-size="14" font-weight="700" fill="#ffffff">LangGraph (langraph/)</text>
+            <text x="376" y="366" font-size="12" fill="#ede9fe">StateGraph(MessagesState)</text>
+            <text x="376" y="384" font-size="12" fill="#ede9fe">agent node &lt;-&gt; ToolNode + MemorySaver</text>
+            <text x="376" y="402" font-size="12" fill="#ede9fe">astream(stream_mode="messages")</text>
+          </g>
+
+          <!-- 6. Shared Registry & Config -->
+          <g class="arch-node cursor-pointer" data-node="shared_reg">
+            <rect x="722" y="320" width="284" height="92" rx="12" fill="#059669" />
+            <text x="740" y="346" font-size="14" font-weight="700" fill="#ffffff">Shared Registry &amp; Config</text>
+            <text x="740" y="366" font-size="12" fill="#d1fae5">AgentRegistry &amp; AgentSpec</text>
+            <text x="740" y="384" font-size="12" fill="#d1fae5">TOOL_REGISTRY (5 email tools)</text>
+            <text x="740" y="402" font-size="12" fill="#d1fae5">get_model_name() + .env</text>
+          </g>
+
+          <!-- 7. Gemini API -->
+          <g class="arch-node cursor-pointer" data-node="gemini">
+            <rect x="36" y="486" width="318" height="68" rx="12" fill="#e11d48" />
+            <text x="54" y="512" font-size="14" font-weight="700" fill="#ffffff">Google Gemini API (v1beta)</text>
+            <text x="54" y="534" font-size="12" fill="#ffe4e6">Model: gemini-3.5-flash-lite (via GOOGLE_API_KEY)</text>
+          </g>
+
+          <!-- 8. Mailbox Tools -->
+          <g class="arch-node cursor-pointer" data-node="mailbox">
+            <rect x="380" y="486" width="322" height="68" rx="12" fill="#0d9488" />
+            <text x="398" y="512" font-size="14" font-weight="700" fill="#ffffff">Mailbox Tools (shared/mailbox.py)</text>
+            <text x="398" y="534" font-size="12" fill="#ccfbf1">search_emails, read_thread, create/list/update_draft</text>
+          </g>
+
+          <!-- 9. Local JSON Store -->
+          <g class="arch-node cursor-pointer" data-node="data">
+            <rect x="748" y="486" width="258" height="68" rx="12" fill="#be123c" />
+            <text x="766" y="512" font-size="14" font-weight="700" fill="#ffffff">Local JSON Mailbox (data/)</text>
+            <text x="766" y="534" font-size="12" fill="#ffe4e6">sample_inbox.json &amp; drafts.json</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Component Inspector -->
+      <div id="node-inspector" class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span id="insp-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-cyan-600 text-white">Presentation</span>
+            <h2 id="insp-title" class="text-base font-bold">Multi-Agent Browser Workspace (ui/static/)</h2>
+          </div>
+          <code id="insp-files" class="text-xs px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)]">ui/static/index.html, ui/static/app.js, ui/static/styles.css</code>
+        </div>
+        <p id="insp-desc" class="text-sm text-[var(--muted-foreground)] mb-3">
+          Renders the agent sidebar, side-by-side chat panes, + Add Agent modal, and Broadcast bar. Opens a fetch() ReadableStream per pane to parse SSE frames live.
+        </p>
+        <div id="insp-bullets" class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ANIMATED CALL FLOW -->
+    <section id="tab-flow" class="tab-panel hidden space-y-4">
+      <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button data-scenario="adk" class="scen-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-600 text-white">
+              Google ADK Stream
+            </button>
+            <button data-scenario="langgraph" class="scen-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">
+              LangGraph Stream
+            </button>
+            <button data-scenario="create" class="scen-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">
+              + Add Custom Agent
+            </button>
+            <button data-scenario="broadcast" class="scen-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">
+              Broadcast to All
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="flow-prev" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)]">Prev</button>
+            <button id="flow-play" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700">Play</button>
+            <button id="flow-next" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)]">Next</button>
+            <span id="flow-counter" class="text-xs font-mono text-[var(--muted-foreground)] ml-1">Step 1 / 6</span>
+          </div>
+        </div>
+
+        <!-- Steps Timeline -->
+        <div id="flow-steps" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+
+        <!-- Active Payload Detail -->
+        <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-4 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="flow-active-route" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-600 text-white">Browser UI -&gt; FastAPI</span>
+            <span id="flow-active-title" class="text-sm font-semibold">Step Title</span>
+          </div>
+          <p id="flow-active-desc" class="text-xs sm:text-sm text-[var(--muted-foreground)]"></p>
+          <pre id="flow-active-payload" class="text-xs font-mono p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] overflow-x-auto"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SSE & GRAPH LOOP -->
+    <section id="tab-sse" class="tab-panel hidden space-y-4">
+      <!-- LangGraph Visual Loop -->
+      <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-bold">LangGraph StateGraph Execution Loop</h2>
+          <code class="text-xs px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">langraph/agent.py</code>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-center text-xs">
+          <div class="rounded-xl p-3 bg-cyan-600 text-white">
+            <div class="font-bold">1. Entry</div>
+            <div class="opacity-90 mt-1">HumanMessage + thread_id loaded from MemorySaver</div>
+          </div>
+          <div class="rounded-xl p-3 bg-violet-600 text-white">
+            <div class="font-bold">2. agent Node</div>
+            <div class="opacity-90 mt-1">SystemMessage + history -&gt; ChatGoogleGenerativeAI</div>
+          </div>
+          <div class="rounded-xl p-3 bg-emerald-600 text-white">
+            <div class="font-bold">3. tools_condition</div>
+            <div class="opacity-90 mt-1">If tool_calls: route to ToolNode &amp; loop back to agent</div>
+          </div>
+          <div class="rounded-xl p-3 bg-rose-600 text-white">
+            <div class="font-bold">4. Finish</div>
+            <div class="opacity-90 mt-1">No tool_calls -&gt; stream final AIMessageChunk tokens</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SSE Event Contract Cards -->
+      <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-bold">Normalized SSE Event Contract</h2>
+          <code class="text-xs px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">POST /api/chat/stream</code>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+          <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3 space-y-1.5">
+            <span class="inline-block px-2 py-0.5 rounded font-mono font-bold bg-blue-600 text-white">event: start</span>
+            <p class="text-[var(--muted-foreground)]">Confirms resolved <code>agent_id</code>, <code>session_id</code>, and active <code>backend</code> before streaming begins.</p>
+            <pre class="font-mono p-2 rounded bg-[var(--card)] border border-[var(--border)] overflow-x-auto">{"agent_id":"email_assistant","backend":"adk","session_id":"..."}</pre>
+          </div>
+          <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3 space-y-1.5">
+            <span class="inline-block px-2 py-0.5 rounded font-mono font-bold bg-amber-600 text-white">event: tool_call</span>
+            <p class="text-[var(--muted-foreground)]">Emitted when ADK or LangGraph invokes a mailbox tool. UI shows <code>running...</code> badge.</p>
+            <pre class="font-mono p-2 rounded bg-[var(--card)] border border-[var(--border)] overflow-x-auto">{"type":"tool_call","name":"search_emails","args":{"unread_only":true}}</pre>
+          </div>
+          <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3 space-y-1.5">
+            <span class="inline-block px-2 py-0.5 rounded font-mono font-bold bg-emerald-600 text-white">event: tool_result</span>
+            <p class="text-[var(--muted-foreground)]">Emitted with the JSON output from <code>shared/mailbox.py</code>. UI marks badge <code>completed</code>.</p>
+            <pre class="font-mono p-2 rounded bg-[var(--card)] border border-[var(--border)] overflow-x-auto">{"type":"tool_result","name":"search_emails","result":{"returned":3}}</pre>
+          </div>
+          <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3 space-y-1.5">
+            <span class="inline-block px-2 py-0.5 rounded font-mono font-bold bg-violet-600 text-white">event: token</span>
+            <p class="text-[var(--muted-foreground)]">Incremental text delta appended immediately to the assistant chat bubble.</p>
+            <pre class="font-mono p-2 rounded bg-[var(--card)] border border-[var(--border)] overflow-x-auto">{"type":"token","text":"You have 3 unread emails..."}</pre>
+          </div>
+          <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3 space-y-1.5">
+            <span class="inline-block px-2 py-0.5 rounded font-mono font-bold bg-teal-600 text-white">event: done</span>
+            <p class="text-[var(--muted-foreground)]">Closes the turn, removes the blinking cursor, re-enables <code>Send</code>, and hides <code>Stop</code>.</p>
+            <pre class="font-mono p-2 rounded bg-[var(--card)] border border-[var(--border)] overflow-x-auto">{"type":"done","agent_id":"email_assistant","backend":"adk"}</pre>
+          </div>
+          <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3 space-y-1.5">
+            <span class="inline-block px-2 py-0.5 rounded font-mono font-bold bg-rose-600 text-white">event: error</span>
+            <p class="text-[var(--muted-foreground)]">Catches runtime exceptions mid-stream and renders an inline error banner in the pane.</p>
+            <pre class="font-mono p-2 rounded bg-[var(--card)] border border-[var(--border)] overflow-x-auto">{"type":"error","message":"..."}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (() => {
+      // Tab Switching
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.tab;
+          tabBtns.forEach((b) => {
+            const active = b.dataset.tab === target;
+            b.className = active
+              ? "tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white transition"
+              : "tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition";
+          });
+          tabPanels.forEach((p) => p.classList.toggle("hidden", p.id !== "tab-" + target));
+        });
+      });
+
+      // Architecture Inspector Data
+      const NODES = {
+        browser: {
+          badge: "Presentation · Cyan",
+          color: "bg-cyan-600",
+          title: "Multi-Agent Browser Workspace (ui/static/)",
+          files: "ui/static/index.html, ui/static/app.js, ui/static/styles.css",
+          desc: "Renders the left Agent Library sidebar, side-by-side multi-agent panes, + Add Agent modal with presets, and Broadcast prompt bar. Uses fetch() + ReadableStream to decode SSE frames live.",
+          bullets: [
+            "Per-pane sessionId & AbortController (Stop button)",
+            "Collapsible tool badges (running -> completed)",
+            "Broadcast fans out parallel SSE streams to open panes",
+          ],
+        },
+        launcher: {
+          badge: "CLI Entrypoint · Sky",
+          color: "bg-sky-600",
+          title: "Unified Launcher (run_agent.py)",
+          files: "run_agent.py",
+          desc: "Provides a single entrypoint with interactive menu or CLI flags (--backend adk | langgraph | ui, --ui cli | web, --query, --host, --port) and API key validation.",
+          bullets: [
+            "--backend ui launches Uvicorn on 127.0.0.1:8080",
+            "--backend adk runs ADK CLI or adk web Dev UI",
+            "--backend langgraph runs LangGraph CLI chat",
+          ],
+        },
+        server: {
+          badge: "API & SSE Server · Indigo",
+          color: "bg-indigo-600",
+          title: "FastAPI Streaming Server (ui/server.py)",
+          files: "ui/server.py (create_app, run_ui_server)",
+          desc: "Serves static UI assets, exposes REST CRUD for agents (/api/agents), validates credentials, caches per-agent ADK/LangGraph instances, and translates backend async iterators into SSE responses.",
+          bullets: [
+            "GET /api/health & GET /api/agents",
+            "POST /api/agents & DELETE /api/agents/{agent_id}",
+            "POST /api/chat/stream -> StreamingResponse(text/event-stream)",
+          ],
+        },
+        adk: {
+          badge: "Backend · Amber",
+          color: "bg-amber-600",
+          title: "Google ADK Backend (adk/)",
+          files: "adk/agent.py, adk/runner.py (stream_adk_turn)",
+          desc: "Instantiates google.adk.agents.llm_agent.Agent + InMemoryRunner per agent_id and calls runner.run_async() with RunConfig(streaming_mode=StreamingMode.SSE).",
+          bullets: [
+            "Emits tool_call on non-partial function_call parts",
+            "Emits tool_result on function_response parts",
+            "Streams partial=True text deltas as token events",
+          ],
+        },
+        langgraph: {
+          badge: "Backend · Violet",
+          color: "bg-violet-600",
+          title: "LangGraph Backend (langraph/)",
+          files: "langraph/agent.py (build_langgraph_agent, stream_langgraph_turn)",
+          desc: "Compiles a StateGraph(MessagesState) with an agent node, ToolNode, tools_condition edges, and MemorySaver checkpointer keyed by thread_id=session_id.",
+          bullets: [
+            "Parameterized instruction, tools, and model_name",
+            "Streams via graph.astream(..., stream_mode='messages')",
+            "Normalizes AIMessageChunk & ToolMessage to SSE events",
+          ],
+        },
+        shared_reg: {
+          badge: "Shared Core · Emerald",
+          color: "bg-emerald-600",
+          title: "Shared Agent Registry & Config (shared/)",
+          files: "shared/agents.py, shared/config.py",
+          desc: "Holds AgentRegistry (3 built-in agents + dynamic custom agents), TOOL_REGISTRY mapping tool names to callables, .env loading, and get_model_name() defaulting to gemini-3.5-flash-lite.",
+          bullets: [
+            "Built-ins: Email Assistant, Inbox Triage, Draft Composer",
+            "Resolves subset of enabled tools per AgentSpec",
+            "Reads GOOGLE_API_KEY & GEMINI_MODEL from .env",
+          ],
+        },
+        gemini: {
+          badge: "External LLM · Rose",
+          color: "bg-rose-600",
+          title: "Google Gemini API (v1beta)",
+          files: "google-genai SDK & langchain-google-genai",
+          desc: "Receives system instructions, message history, and tool schemas over HTTPS/SSE. Returns streamed text chunks and structured function/tool calls.",
+          bullets: [
+            "Default model: gemini-3.5-flash-lite",
+            "ADK calls client.aio.models.generate_content_stream",
+            "LangGraph calls ChatGoogleGenerativeAI.bind_tools()",
+          ],
+        },
+        mailbox: {
+          badge: "Tools · Teal",
+          color: "bg-teal-600",
+          title: "Mailbox Tool Functions (shared/mailbox.py)",
+          files: "shared/mailbox.py",
+          desc: "Five provider-agnostic Python functions shared identically by ADK and LangGraph: search_emails, read_thread, create_draft, list_drafts, and update_draft.",
+          bullets: [
+            "Read-only search & chronological thread reader",
+            "Safe local drafting (never sends live emails)",
+            "Swappable later with Gmail or Microsoft Graph API",
+          ],
+        },
+        data: {
+          badge: "Storage · Crimson",
+          color: "bg-rose-700",
+          title: "Local JSON Mailbox Store (data/)",
+          files: "data/sample_inbox.json, data/drafts.json",
+          desc: "Stores sample email threads for safe local testing and persists created/updated email drafts.",
+          bullets: [
+            "sample_inbox.json: 3 sample threads (Elena, CloudScale, Rahul)",
+            "drafts.json: created & updated locally via create_draft/update_draft",
+            "Overridable via AGENTICBOT_INBOX_PATH / AGENTICBOT_DRAFTS_PATH",
+          ],
+        },
+      };
+
+      const inspBadge = document.getElementById("insp-badge");
+      const inspTitle = document.getElementById("insp-title");
+      const inspFiles = document.getElementById("insp-files");
+      const inspDesc = document.getElementById("insp-desc");
+      const inspBullets = document.getElementById("insp-bullets");
+
+      function selectNode(key) {
+        const info = NODES[key];
+        if (!info) return;
+        inspBadge.className = `px-2.5 py-0.5 rounded-full text-xs font-semibold text-white ${info.color}`;
+        inspBadge.textContent = info.badge;
+        inspTitle.textContent = info.title;
+        inspFiles.textContent = info.files;
+        inspDesc.textContent = info.desc;
+        inspBullets.innerHTML = info.bullets
+          .map(
+            (b) =>
+              `<div class="rounded-lg bg-[var(--background)] border border-[var(--border)] px-3 py-2">${b}</div>`
+          )
+          .join("");
+      }
+
+      document.querySelectorAll(".arch-node").forEach((el) => {
+        el.addEventListener("click", () => selectNode(el.dataset.node));
+      });
+      selectNode("browser");
+
+      // Animated Call Flow Scenarios
+      const SCENARIOS = {
+        adk: [
+          {
+            route: "Browser UI -> FastAPI",
+            color: "bg-cyan-600",
+            title: "User submits prompt in ADK pane",
+            desc: "app.js opens a POST /api/chat/stream fetch() stream with the pane's agent_id, session_id, and backend='adk'.",
+            payload: 'POST /api/chat/stream\n{"message": "What unread emails do I have right now?", "backend": "adk", "agent_id": "email_assistant", "session_id": "c7d4b95b"}',
+          },
+          {
+            route: "FastAPI -> AgentRegistry & ADK",
+            color: "bg-indigo-600",
+            title: "Server resolves AgentSpec & emits start",
+            desc: "ui/server.py looks up 'email_assistant' in AgentRegistry, creates/retrieves its InMemoryRunner, and sends SSE event: start.",
+            payload: 'event: start\ndata: {"type":"start","agent_id":"email_assistant","backend":"adk","session_id":"c7d4b95b"}',
+          },
+          {
+            route: "ADK -> Gemini API (v1beta)",
+            color: "bg-amber-600",
+            title: "ADK calls generate_content_stream",
+            desc: "stream_adk_turn() invokes runner.run_async(..., RunConfig(streaming_mode=StreamingMode.SSE)). Gemini decides to call search_emails.",
+            payload: 'Model response part:\nfunction_call { name: "search_emails", args: { "unread_only": true } }',
+          },
+          {
+            route: "ADK -> shared/mailbox.py -> UI",
+            color: "bg-emerald-600",
+            title: "Tool executes locally & streams badges",
+            desc: "ADK runs search_emails(unread_only=True) against data/sample_inbox.json and yields tool_call + tool_result SSE frames to the browser.",
+            payload: 'event: tool_call -> {"name":"search_emails","args":{"unread_only":true}}\nevent: tool_result -> {"name":"search_emails","result":{"returned":3}}',
+          },
+          {
+            route: "ADK -> Gemini -> FastAPI -> UI",
+            color: "bg-rose-600",
+            title: "Gemini streams answer tokens live",
+            desc: "ADK sends the tool output back to Gemini, which streams partial=True text chunks. Each chunk becomes an SSE token event appended in real time.",
+            payload: 'event: token\ndata: {"type":"token","text":"You have 3 unread emails in your inbox right now:"}',
+          },
+          {
+            route: "FastAPI -> Browser UI",
+            color: "bg-teal-600",
+            title: "Turn completes with SSE done",
+            desc: "stream_adk_turn() finishes, server emits event: done, and app.js re-enables Send and stops the blinking cursor.",
+            payload: 'event: done\ndata: {"type":"done","agent_id":"email_assistant","backend":"adk"}',
+          },
+        ],
+        langgraph: [
+          {
+            route: "Browser UI -> FastAPI",
+            color: "bg-cyan-600",
+            title: "User submits prompt in LangGraph pane",
+            desc: "app.js sends POST /api/chat/stream with backend='langgraph' and agent_id='inbox_triage'.",
+            payload: 'POST /api/chat/stream\n{"message": "How much is the CloudScale invoice?", "backend": "langgraph", "agent_id": "inbox_triage", "session_id": "2baf164a"}',
+          },
+          {
+            route: "FastAPI -> LangGraph",
+            color: "bg-violet-600",
+            title: "Compiled StateGraph starts astream()",
+            desc: "build_langgraph_agent() returns a compiled graph with MemorySaver. stream_langgraph_turn() calls graph.astream(..., stream_mode='messages').",
+            payload: 'graph.astream({"messages":[HumanMessage(...)]}, config={"configurable":{"thread_id":"2baf164a"}}, stream_mode="messages")',
+          },
+          {
+            route: "agent Node -> Gemini API",
+            color: "bg-rose-600",
+            title: "ChatGoogleGenerativeAI emits tool_calls",
+            desc: "The agent node prepends SystemMessage(instruction) and invokes Gemini with bound tools, returning AIMessageChunk(tool_calls=[search_emails]).",
+            payload: 'event: tool_call\ndata: {"type":"tool_call","name":"search_emails","args":{"query":"CloudScale invoice"}}',
+          },
+          {
+            route: "tools_condition -> ToolNode",
+            color: "bg-emerald-600",
+            title: "ToolNode runs search_emails & read_thread",
+            desc: "tools_condition routes to ToolNode, which executes Python mailbox tools and emits ToolMessage results back into the graph state.",
+            payload: 'event: tool_result\ndata: {"type":"tool_result","name":"read_thread","result":{"thread_id":"thread_invoice","message_count":1}}',
+          },
+          {
+            route: "agent Node -> FastAPI -> UI",
+            color: "bg-violet-600",
+            title: "agent node streams AIMessageChunk tokens",
+            desc: "Control loops back to the agent node; Gemini synthesizes the invoice breakdown and streams text chunks to the pane.",
+            payload: 'event: token\ndata: {"type":"token","text":"The CloudScale invoice (#CS-2026-1189) is for $1,296.00..."}',
+          },
+          {
+            route: "FastAPI -> Browser UI",
+            color: "bg-teal-600",
+            title: "Graph finishes & emits done",
+            desc: "MemorySaver saves the full turn for thread_id='2baf164a' so follow-up questions remember context, and SSE closes with done.",
+            payload: 'event: done\ndata: {"type":"done","agent_id":"inbox_triage","backend":"langgraph"}',
+          },
+        ],
+        create: [
+          {
+            route: "User -> + Add Agent Modal",
+            color: "bg-cyan-600",
+            title: "User configures a custom agent",
+            desc: "User clicks + Add Agent, picks a preset (e.g., Invoice Auditor) or fills Name, Backend, Model, Instructions, and Tool checkboxes.",
+            payload: '{"name":"Invoice Auditor","backend":"langgraph","model":"gemini-3.5-flash-lite","tools":["search_emails","read_thread"]}',
+          },
+          {
+            route: "Browser UI -> FastAPI",
+            color: "bg-indigo-600",
+            title: "POST /api/agents",
+            desc: "app.js submits the JSON payload to POST /api/agents.",
+            payload: 'POST /api/agents (Content-Type: application/json)',
+          },
+          {
+            route: "FastAPI -> AgentRegistry",
+            color: "bg-emerald-600",
+            title: "Registry validates & stores AgentSpec",
+            desc: "AgentRegistry.create() slugifies the name to 'invoice_auditor', filters tools against TOOL_REGISTRY, and registers the AgentSpec.",
+            payload: '201 Created\n{"agent":{"id":"invoice_auditor","name":"Invoice Auditor","backend":"langgraph","tools":["search_emails","read_thread"],"builtin":false}}',
+          },
+          {
+            route: "Browser UI",
+            color: "bg-cyan-600",
+            title: "Sidebar updates & new pane opens on screen",
+            desc: "app.js reloads GET /api/agents, adds the custom agent card to the sidebar, and calls openAgentPane(agent) so the user can chat immediately.",
+            payload: 'openAgentPane(data.agent) -> creates new independent pane + sessionId in #panes-grid',
+          },
+        ],
+        broadcast: [
+          {
+            route: "User -> Top Broadcast Bar",
+            color: "bg-cyan-600",
+            title: "User enters one prompt in Send to All",
+            desc: "broadcastForm iterates over every open pane in openPanes.values() and triggers sendPaneMessage(pane, prompt) simultaneously.",
+            payload: 'for (const pane of openPanes.values()) { sendPaneMessage(pane, prompt); }',
+          },
+          {
+            route: "Browser UI -> FastAPI (Parallel)",
+            color: "bg-indigo-600",
+            title: "Parallel POST /api/chat/stream requests",
+            desc: "Each open pane opens its own independent HTTP SSE stream with its own agent_id, backend, and session_id.",
+            payload: 'Pane 1 -> POST /api/chat/stream (agent_id="email_assistant", backend="adk")\nPane 2 -> POST /api/chat/stream (agent_id="inbox_triage", backend="langgraph")',
+          },
+          {
+            route: "ADK + LangGraph -> Gemini -> UI",
+            color: "bg-violet-600",
+            title: "Side-by-side live token & tool streaming",
+            desc: "Both backends execute independently and stream tool badges and tokens side-by-side in their respective panes.",
+            payload: 'Pane 1 (ADK): ⚙ search_emails -> "You have 3 unread emails..."\nPane 2 (LangGraph): ⚙ search_emails -> "Priority summary: 1. Elena..."',
+          },
+        ],
+      };
+
+      let currentScenario = "adk";
+      let currentStep = 0;
+      let playTimer = null;
+
+      const flowStepsEl = document.getElementById("flow-steps");
+      const flowCounterEl = document.getElementById("flow-counter");
+      const flowRouteEl = document.getElementById("flow-active-route");
+      const flowTitleEl = document.getElementById("flow-active-title");
+      const flowDescEl = document.getElementById("flow-active-desc");
+      const flowPayloadEl = document.getElementById("flow-active-payload");
+      const playBtn = document.getElementById("flow-play");
+
+      function stopPlay() {
+        if (playTimer) {
+          clearInterval(playTimer);
+          playTimer = null;
+        }
+        playBtn.textContent = "Play";
+      }
+
+      function renderFlow() {
+        const steps = SCENARIOS[currentScenario];
+        if (currentStep >= steps.length) currentStep = 0;
+        const active = steps[currentStep];
+
+        flowCounterEl.textContent = `Step ${currentStep + 1} / ${steps.length}`;
+        flowRouteEl.className = `text-xs font-bold px-2.5 py-0.5 rounded-full text-white ${active.color}`;
+        flowRouteEl.textContent = active.route;
+        flowTitleEl.textContent = active.title;
+        flowDescEl.textContent = active.desc;
+        flowPayloadEl.textContent = active.payload;
+
+        flowStepsEl.innerHTML = steps
+          .map((s, idx) => {
+            const isActive = idx === currentStep;
+            const border = isActive
+              ? "border-blue-500 ring-2 ring-blue-500/30"
+              : "border-[var(--border)] opacity-80 hover:opacity-100";
+            return `
+              <button data-step="${idx}" class="flow-step-card text-left rounded-xl bg-[var(--background)] border ${border} p-3 space-y-1 transition">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2 py-0.5 rounded text-xs font-bold text-white ${s.color}">${idx + 1}. ${s.route}</span>
+                </div>
+                <div class="text-xs font-semibold pt-1">${s.title}</div>
+              </button>
+            `;
+          })
+          .join("");
+
+        flowStepsEl.querySelectorAll(".flow-step-card").forEach((card) => {
+          card.addEventListener("click", () => {
+            stopPlay();
+            currentStep = Number(card.dataset.step);
+            renderFlow();
+          });
+        });
+      }
+
+      document.querySelectorAll(".scen-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          stopPlay();
+          currentScenario = btn.dataset.scenario;
+          currentStep = 0;
+          document.querySelectorAll(".scen-btn").forEach((b) => {
+            const active = b.dataset.scenario === currentScenario;
+            b.className = active
+              ? "scen-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-600 text-white"
+              : "scen-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]";
+          });
+          renderFlow();
+        });
+      });
+
+      document.getElementById("flow-prev").addEventListener("click", () => {
+        stopPlay();
+        const len = SCENARIOS[currentScenario].length;
+        currentStep = (currentStep - 1 + len) % len;
+        renderFlow();
+      });
+
+      document.getElementById("flow-next").addEventListener("click", () => {
+        stopPlay();
+        const len = SCENARIOS[currentScenario].length;
+        currentStep = (currentStep + 1) % len;
+        renderFlow();
+      });
+
+      playBtn.addEventListener("click", () => {
+        if (playTimer) {
+          stopPlay();
+          return;
+        }
+        playBtn.textContent = "Pause";
+        playTimer = setInterval(() => {
+          const len = SCENARIOS[currentScenario].length;
+          currentStep = (currentStep + 1) % len;
+          renderFlow();
+        }, 2000);
+      });
+
+      renderFlow();
+    })();
+  </script>
+</body>
+</html>

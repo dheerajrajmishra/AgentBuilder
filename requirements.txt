@@ -1,0 +1,5 @@
+google-adk
+langgraph
+langchain-google-genai
+python-dotenv
+pytest
