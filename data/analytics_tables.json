@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "relationships": [
+    {"from": "orders.customer_id", "to": "customers.customer_id"},
+    {"from": "orders.product_id", "to": "products.product_id"},
+    {"from": "store_visits.customer_id", "to": "customers.customer_id"}
+  ],
+  "tables": {
+    "customers": [
+      {"customer_id": "CUST-001", "name": "Rahul Sharma", "city": "Bengaluru", "pincode": "560001", "segment": "Enterprise", "signup_date": "2026-01-12"},
+      {"customer_id": "CUST-002", "name": "Priya Nair", "city": "Mumbai", "pincode": "400001", "segment": "Retail", "signup_date": "2026-02-04"},
+      {"customer_id": "CUST-003", "name": "Dhiraj Mishra", "city": "Faridabad", "pincode": "121006", "segment": "Enterprise", "signup_date": "2026-02-19"},
+      {"customer_id": "CUST-004", "name": "Ananya Iyer", "city": "Bengaluru", "pincode": "560034", "segment": "SMB", "signup_date": "2026-03-08"},
+      {"customer_id": "CUST-005", "name": "Vikram Patel", "city": "Ahmedabad", "pincode": "380009", "segment": "Retail", "signup_date": "2026-03-22"},
+      {"customer_id": "CUST-006", "name": "Neha Kapoor", "city": "Delhi", "pincode": "110001", "segment": "SMB", "signup_date": "2026-04-11"},
+      {"customer_id": "CUST-007", "name": "Arjun Verma", "city": "Mumbai", "pincode": "400050", "segment": "Enterprise", "signup_date": "2026-05-03"},
+      {"customer_id": "CUST-008", "name": "Sneha Kulkarni", "city": "Pune", "pincode": "411001", "segment": "Retail", "signup_date": "2026-06-15"}
+    ],
+    "products": [
+      {"product_id": "PROD-101", "product_name": "Smart POS Terminal Pro", "category": "Hardware", "unit_price": 450.0, "cost_price": 290.0},
+      {"product_id": "PROD-102", "product_name": "Wireless Barcode Scanner", "category": "Hardware", "unit_price": 120.0, "cost_price": 70.0},
+      {"product_id": "PROD-103", "product_name": "Cloud Inventory Suite (Annual)", "category": "Software", "unit_price": 600.0, "cost_price": 120.0},
+      {"product_id": "PROD-104", "product_name": "Analytics Add-on Pack", "category": "Software", "unit_price": 280.0, "cost_price": 55.0},
+      {"product_id": "PROD-105", "product_name": "Thermal Receipt Printer", "category": "Accessories", "unit_price": 160.0, "cost_price": 95.0},
+      {"product_id": "PROD-106", "product_name": "Extended Warranty 2Y", "category": "Services", "unit_price": 150.0, "cost_price": 30.0}
+    ],
+    "orders": [
+      {"order_id": "ORD-5001", "customer_id": "CUST-001", "product_id": "PROD-101", "quantity": 4, "total_amount": 1800.0, "discount": 100.0, "order_date": "2026-09-05", "month": "2026-09", "status": "completed", "channel": "Online"},
+      {"order_id": "ORD-5002", "customer_id": "CUST-002", "product_id": "PROD-102", "quantity": 3, "total_amount": 360.0, "discount": 0.0, "order_date": "2026-09-14", "month": "2026-09", "status": "completed", "channel": "Store"},
+      {"order_id": "ORD-5003", "customer_id": "CUST-003", "product_id": "PROD-103", "quantity": 5, "total_amount": 3000.0, "discount": 250.0, "order_date": "2026-09-21", "month": "2026-09", "status": "completed", "channel": "Online"},
+      {"order_id": "ORD-5004", "customer_id": "CUST-004", "product_id": "PROD-105", "quantity": 2, "total_amount": 320.0, "discount": 0.0, "order_date": "2026-10-02", "month": "2026-10", "status": "completed", "channel": "Store"},
+      {"order_id": "ORD-5005", "customer_id": "CUST-001", "product_id": "PROD-103", "quantity": 3, "total_amount": 1800.0, "discount": 150.0, "order_date": "2026-10-11", "month": "2026-10", "status": "completed", "channel": "Online"},
+      {"order_id": "ORD-5006", "customer_id": "CUST-005", "product_id": "PROD-102", "quantity": 2, "total_amount": 240.0, "discount": 0.0, "order_date": "2026-10-18", "month": "2026-10", "status": "cancelled", "channel": "Online"},
+      {"order_id": "ORD-5007", "customer_id": "CUST-006", "product_id": "PROD-104", "quantity": 4, "total_amount": 1120.0, "discount": 80.0, "order_date": "2026-10-25", "month": "2026-10", "status": "completed", "channel": "Store"},
+      {"order_id": "ORD-5008", "customer_id": "CUST-007", "product_id": "PROD-101", "quantity": 6, "total_amount": 2700.0, "discount": 200.0, "order_date": "2026-11-04", "month": "2026-11", "status": "completed", "channel": "Store"},
+      {"order_id": "ORD-5009", "customer_id": "CUST-003", "product_id": "PROD-104", "quantity": 5, "total_amount": 1400.0, "discount": 100.0, "order_date": "2026-11-12", "month": "2026-11", "status": "completed", "channel": "Online"},
+      {"order_id": "ORD-5010", "customer_id": "CUST-008", "product_id": "PROD-106", "quantity": 3, "total_amount": 450.0, "discount": 0.0, "order_date": "2026-11-19", "month": "2026-11", "status": "completed", "channel": "Store"},
+      {"order_id": "ORD-5011", "customer_id": "CUST-004", "product_id": "PROD-101", "quantity": 2, "total_amount": 900.0, "discount": 50.0, "order_date": "2026-11-26", "month": "2026-11", "status": "completed", "channel": "Online"},
+      {"order_id": "ORD-5012", "customer_id": "CUST-007", "product_id": "PROD-103", "quantity": 4, "total_amount": 2400.0, "discount": 200.0, "order_date": "2026-12-01", "month": "2026-12", "status": "completed", "channel": "Online"},
+      {"order_id": "ORD-5013", "customer_id": "CUST-002", "product_id": "PROD-105", "quantity": 3, "total_amount": 480.0, "discount": 20.0, "order_date": "2026-12-03", "month": "2026-12", "status": "completed", "channel": "Store"},
+      {"order_id": "ORD-5014", "customer_id": "CUST-006", "product_id": "PROD-106", "quantity": 2, "total_amount": 300.0, "discount": 0.0, "order_date": "2026-12-05", "month": "2026-12", "status": "pending", "channel": "Store"}
+    ],
+    "store_visits": [
+      {"visit_id": "VIS-901", "customer_id": "CUST-002", "city": "Mumbai", "pincode": "400001", "visit_date": "2026-09-14", "purpose": "Hardware Demo", "converted_to_order": true},
+      {"visit_id": "VIS-902", "customer_id": "CUST-004", "city": "Bengaluru", "pincode": "560034", "visit_date": "2026-10-02", "purpose": "Printer Setup", "converted_to_order": true},
+      {"visit_id": "VIS-903", "customer_id": "CUST-006", "city": "Delhi", "pincode": "110001", "visit_date": "2026-10-25", "purpose": "Analytics Consultation", "converted_to_order": true},
+      {"visit_id": "VIS-904", "customer_id": "CUST-007", "city": "Mumbai", "pincode": "400050", "visit_date": "2026-11-04", "purpose": "Enterprise Rollout", "converted_to_order": true},
+      {"visit_id": "VIS-905", "customer_id": "CUST-008", "city": "Pune", "pincode": "411001", "visit_date": "2026-11-19", "purpose": "Warranty Renewal", "converted_to_order": true},
+      {"visit_id": "VIS-906", "customer_id": "CUST-005", "city": "Ahmedabad", "pincode": "380009", "visit_date": "2026-11-28", "purpose": "POS Demo", "converted_to_order": false},
+      {"visit_id": "VIS-907", "customer_id": "CUST-002", "city": "Mumbai", "pincode": "400001", "visit_date": "2026-12-03", "purpose": "Accessories Pickup", "converted_to_order": true},
+      {"visit_id": "VIS-908", "customer_id": "CUST-006", "city": "Delhi", "pincode": "110001", "visit_date": "2026-12-05", "purpose": "Renewal Inquiry", "converted_to_order": false}
+    ]
+  }
+}

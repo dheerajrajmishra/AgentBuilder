@@ -480,6 +480,14 @@
         delBtn.textContent = "×";
         delBtn.addEventListener("click", () => deleteCustomAgent(agent.id));
         actions.appendChild(delBtn);
+      } else if (agent.workflow && agent.workflow.mode === "workflow") {
+        const viewBtn = document.createElement("button");
+        viewBtn.type = "button";
+        viewBtn.className = "btn btn-sm btn-secondary";
+        viewBtn.textContent = "View Flow";
+        viewBtn.title = "Inspect or clone workflow in Builder";
+        viewBtn.addEventListener("click", () => openEditAgent(agent));
+        actions.appendChild(viewBtn);
       }
 
       top.append(title, actions);
@@ -755,7 +763,41 @@
 
     sessionTag.textContent = `session: ${paneState.sessionId.slice(0, 8)}`;
 
-    for (const item of STARTER_PROMPTS) {
+    const ANALYTICS_PROMPTS = [
+      {
+        label: "Multi-Insight + Multi-Charts",
+        prompt: "Give 3 key insights (customer segment, sales channel, and city revenue) with separate charts for each.",
+      },
+      {
+        label: "Monthly Sales + Excel",
+        prompt: "Analyze monthly completed revenue and export a summary and order details workbook to Excel.",
+      },
+      {
+        label: "Interactive HTML Dashboard",
+        prompt: "Analyze sales across categories and cities and build a downloadable interactive HTML dashboard.",
+      },
+    ];
+    const HTML_REPORT_PROMPTS = [
+      {
+        label: "Full Sales HTML Dashboard",
+        prompt: "Explore all sales tables and build a complete interactive HTML5 dashboard with KPIs, category & city charts, filterable table, and insights.",
+      },
+      {
+        label: "Customer Cohort Dashboard",
+        prompt: "Join customers and completed orders to analyze tier & city revenue, and design an interactive HTML dashboard.",
+      },
+      {
+        label: "Store Visits vs Orders HTML",
+        prompt: "Compare store visits, conversion metrics, and revenue across cities in a downloadable interactive HTML dashboard.",
+      },
+    ];
+    const chipsSource =
+      agent.id === "data_analyst_workflow"
+        ? ANALYTICS_PROMPTS
+        : agent.id === "html_report_workflow"
+          ? HTML_REPORT_PROMPTS
+          : STARTER_PROMPTS;
+    for (const item of chipsSource) {
       const chip = document.createElement("button");
       chip.type = "button";
       chip.className = "chip";
@@ -921,6 +963,296 @@
     created.pre.textContent = JSON.stringify({ result }, null, 2);
   }
 
+  function drawCanvasChart(canvas, spec, activeType) {
+    const ctx = canvas.getContext("2d");
+    const W = canvas.width;
+    const H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "#090d16";
+    ctx.fillRect(0, 0, W, H);
+
+    const palette = ["#4f8cff", "#34d399", "#fbbf24", "#f472b6", "#a78bfa", "#38bdf8"];
+    const labels = spec.labels || [];
+    const series = spec.series || [];
+    if (!labels.length || !series.length) return;
+
+    if (activeType === "pie") {
+      const vals = (series[0].data || []).map((v) => Math.max(0, Number(v) || 0));
+      const total = vals.reduce((a, b) => a + b, 0) || 1;
+      const cx = W * 0.34;
+      const cy = H * 0.52;
+      const r = Math.min(W, H) * 0.33;
+      let start = -Math.PI / 2;
+
+      vals.forEach((v, idx) => {
+        const slice = (v / total) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, start, start + slice);
+        ctx.closePath();
+        ctx.fillStyle = palette[idx % palette.length];
+        ctx.fill();
+        start += slice;
+      });
+
+      // Donut center
+      ctx.beginPath();
+      ctx.arc(cx, cy, r * 0.45, 0, Math.PI * 2);
+      ctx.fillStyle = "#090d16";
+      ctx.fill();
+
+      // Legend on right
+      ctx.font = "12px system-ui, sans-serif";
+      labels.forEach((lbl, idx) => {
+        const ly = 36 + idx * 24;
+        if (ly > H - 14) return;
+        ctx.fillStyle = palette[idx % palette.length];
+        ctx.fillRect(W * 0.63, ly - 10, 12, 12);
+        ctx.fillStyle = "#e2e8f0";
+        const pct = ((vals[idx] / total) * 100).toFixed(1);
+        ctx.fillText(`${lbl}: ${vals[idx]} (${pct}%)`, W * 0.63 + 18, ly);
+      });
+      return;
+    }
+
+    // Bar or Line chart
+    const padL = 56;
+    const padR = 20;
+    const padT = 32;
+    const padB = 46;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    const allVals = series.flatMap((s) => (s.data || []).map((v) => Number(v) || 0));
+    const maxVal = Math.max(1, ...allVals) * 1.12;
+
+    // Grid lines & Y labels
+    ctx.font = "11px ui-monospace, monospace";
+    for (let i = 0; i <= 4; i++) {
+      const y = padT + (plotH * i) / 4;
+      const val = ((maxVal * (4 - i)) / 4).toFixed(maxVal >= 100 ? 0 : 1);
+      ctx.strokeStyle = "#1e293b";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padL, y);
+      ctx.lineTo(W - padR, y);
+      ctx.stroke();
+      ctx.fillStyle = "#94a3b8";
+      ctx.textAlign = "right";
+      ctx.fillText(val, padL - 8, y + 4);
+    }
+
+    const groupW = plotW / labels.length;
+    ctx.textAlign = "center";
+
+    if (activeType === "line") {
+      series.forEach((s, sIdx) => {
+        const color = palette[sIdx % palette.length];
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        labels.forEach((_, i) => {
+          const v = Number((s.data || [])[i]) || 0;
+          const x = padL + groupW * (i + 0.5);
+          const y = padT + plotH - (v / maxVal) * plotH;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+
+        labels.forEach((_, i) => {
+          const v = Number((s.data || [])[i]) || 0;
+          const x = padL + groupW * (i + 0.5);
+          const y = padT + plotH - (v / maxVal) * plotH;
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.arc(x, y, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#e2e8f0";
+          ctx.fillText(String(v), x, y - 9);
+        });
+      });
+    } else {
+      const barGroupW = Math.min(groupW * 0.72, 90);
+      const singleBarW = barGroupW / Math.max(1, series.length);
+      series.forEach((s, sIdx) => {
+        const color = palette[sIdx % palette.length];
+        labels.forEach((_, i) => {
+          const v = Math.max(0, Number((s.data || [])[i]) || 0);
+          const barH = (v / maxVal) * plotH;
+          const x = padL + groupW * (i + 0.5) - barGroupW / 2 + sIdx * singleBarW;
+          const y = padT + plotH - barH;
+          ctx.fillStyle = color;
+          ctx.fillRect(x + 1, y, Math.max(4, singleBarW - 2), barH);
+          ctx.fillStyle = "#e2e8f0";
+          ctx.fillText(String(v), x + singleBarW / 2, y - 5);
+        });
+      });
+    }
+
+    // X-axis labels
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = "11px system-ui, sans-serif";
+    labels.forEach((lbl, i) => {
+      const x = padL + groupW * (i + 0.5);
+      ctx.fillText(String(lbl).slice(0, 14), x, H - 18);
+    });
+
+    // Series legend
+    let lx = padL;
+    series.forEach((s, idx) => {
+      ctx.fillStyle = palette[idx % palette.length];
+      ctx.fillRect(lx, 10, 10, 10);
+      ctx.fillStyle = "#cbd5e1";
+      ctx.textAlign = "left";
+      ctx.fillText(s.name, lx + 14, 19);
+      lx += 110;
+    });
+  }
+
+  function appendChartCard(pane, assistantWrapper, spec) {
+    const card = document.createElement("div");
+    card.className = "chart-card";
+
+    const head = document.createElement("div");
+    head.className = "chart-card-head";
+
+    const title = document.createElement("strong");
+    title.style.fontSize = "0.84rem";
+    title.textContent = `📊 ${spec.title || "Chart"}`;
+
+    const controls = document.createElement("div");
+    controls.className = "chart-controls";
+
+    let currentType = spec.chart_type || "bar";
+    const canvas = document.createElement("canvas");
+    canvas.className = "chart-canvas";
+    canvas.width = 580;
+    canvas.height = 270;
+
+    ["bar", "line", "pie"].forEach((t) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `btn btn-sm ${t === currentType ? "btn-primary" : "btn-secondary"}`;
+      btn.textContent = t.toUpperCase();
+      btn.addEventListener("click", () => {
+        currentType = t;
+        controls.querySelectorAll("button[data-ctype]").forEach((b) => {
+          b.className = `btn btn-sm ${b.dataset.ctype === currentType ? "btn-primary" : "btn-secondary"}`;
+        });
+        drawCanvasChart(canvas, spec, currentType);
+      });
+      btn.dataset.ctype = t;
+      controls.appendChild(btn);
+    });
+
+    const dlBtn = document.createElement("button");
+    dlBtn.type = "button";
+    dlBtn.className = "btn btn-sm btn-secondary";
+    dlBtn.textContent = "⬇ PNG";
+    dlBtn.addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.href = canvas.toDataURL("image/png");
+      a.download = `${(spec.title || "chart").replace(/[^a-z0-9_-]+/gi, "_")}.png`;
+      a.click();
+    });
+    controls.appendChild(dlBtn);
+
+    head.append(title, controls);
+    card.append(head, canvas);
+    assistantWrapper.appendChild(card);
+    drawCanvasChart(canvas, spec, currentType);
+    pane.body.scrollTop = pane.body.scrollHeight;
+  }
+
+  function appendExportCard(pane, assistantWrapper, exp) {
+    const card = document.createElement("div");
+    card.className = "export-card";
+
+    const info = document.createElement("div");
+    const title = document.createElement("strong");
+    title.style.fontSize = "0.84rem";
+    title.textContent = `📑 ${exp.title || exp.filename}`;
+    const meta = document.createElement("div");
+    meta.className = "muted-xs";
+    meta.textContent = `Sheets: ${(exp.sheet_names || []).join(", ")} · ${exp.total_rows || 0} rows`;
+    info.append(title, meta);
+
+    const link = document.createElement("a");
+    link.href = exp.download_url;
+    link.download = exp.filename || "report.xlsx";
+    link.className = "btn btn-sm btn-primary export-link";
+    link.textContent = "⬇ Download Excel (.xlsx)";
+
+    card.append(info, link);
+    assistantWrapper.appendChild(card);
+    pane.body.scrollTop = pane.body.scrollHeight;
+  }
+
+  function appendHtmlExportCard(pane, assistantWrapper, exp) {
+    const card = document.createElement("div");
+    card.className = "export-card html-export-card";
+
+    const head = document.createElement("div");
+    head.className = "html-export-head";
+
+    const info = document.createElement("div");
+    const title = document.createElement("strong");
+    title.style.fontSize = "0.84rem";
+    title.textContent = `🌐 ${exp.title || exp.filename}`;
+    const meta = document.createElement("div");
+    meta.className = "muted-xs";
+    if (exp.mode === "interactive_dashboard") {
+      meta.textContent = `Interactive HTML5 Dashboard · ${exp.chart_count || 0} chart(s) · ${exp.table_count || 0} table(s) · ${exp.total_rows || 0} rows · ${exp.size_kb || 0} KB`;
+    } else if (exp.mode === "custom_dashboard") {
+      meta.textContent = `Interactive HTML5 Dashboard · ${exp.size_kb || 0} KB · ${exp.filename}`;
+    } else {
+      meta.textContent = `${exp.table_count || 0} table(s) · ${exp.total_rows || 0} rows · ${exp.size_kb || ""} Self-contained HTML`;
+    }
+    info.append(title, meta);
+
+    const actions = document.createElement("div");
+    actions.className = "export-actions";
+
+    const previewSrc = exp.preview_url || `${exp.download_url}?inline=true`;
+
+    const toggleBtn = document.createElement("button");
+    toggleBtn.type = "button";
+    toggleBtn.className = "btn btn-sm btn-secondary";
+    toggleBtn.textContent = "Hide Live Preview";
+
+    const preview = document.createElement("a");
+    preview.href = previewSrc;
+    preview.target = "_blank";
+    preview.rel = "noopener";
+    preview.className = "btn btn-sm btn-ghost export-link";
+    preview.textContent = "↗ Full Tab";
+
+    const download = document.createElement("a");
+    download.href = exp.download_url;
+    download.download = exp.filename || "dashboard.html";
+    download.className = "btn btn-sm btn-primary export-link";
+    download.textContent = "⬇ Download HTML";
+
+    actions.append(toggleBtn, preview, download);
+    head.append(info, actions);
+
+    const frame = document.createElement("iframe");
+    frame.className = "html-preview-frame";
+    frame.setAttribute("sandbox", "allow-scripts");
+    frame.src = previewSrc;
+
+    toggleBtn.addEventListener("click", () => {
+      const hidden = frame.style.display === "none";
+      frame.style.display = hidden ? "block" : "none";
+      toggleBtn.textContent = hidden ? "Hide Live Preview" : "Show Live Preview";
+    });
+
+    card.append(head, frame);
+    assistantWrapper.appendChild(card);
+    pane.body.scrollTop = pane.body.scrollHeight;
+  }
+
   function appendValidationSummary(pane, assistantWrapper, payload) {
     const details = document.createElement("details");
     details.className = `guardrail-details ${payload.passed ? "passed" : "warn"}`;
@@ -1016,6 +1348,12 @@
           } else if (eventName === "token") {
             assistant.bubble.textContent += payload.text || "";
             pane.body.scrollTop = pane.body.scrollHeight;
+          } else if (eventName === "chart") {
+            appendChartCard(pane, assistant.wrapper, payload);
+          } else if (eventName === "export") {
+            appendExportCard(pane, assistant.wrapper, payload);
+          } else if (eventName === "html_export") {
+            appendHtmlExportCard(pane, assistant.wrapper, payload);
           } else if (eventName === "validation") {
             appendValidationSummary(pane, assistant.wrapper, payload);
           } else if (eventName === "error") {
@@ -1606,11 +1944,14 @@
   }
 
   function openEditAgent(agent) {
-    editingAgentIdInput.value = agent.id;
-    builderTitle.textContent = `Edit Agent: ${agent.name}`;
-    saveAgentBtn.textContent = "Update Agent";
+    const isClone = Boolean(agent.builtin);
+    editingAgentIdInput.value = isClone ? "" : agent.id;
+    builderTitle.textContent = isClone
+      ? `Inspect / Clone Workflow: ${agent.name}`
+      : `Edit Agent: ${agent.name}`;
+    saveAgentBtn.textContent = isClone ? "Clone & Save Copy" : "Update Agent";
     agentModalError.classList.add("hidden");
-    agentNameInput.value = agent.name;
+    agentNameInput.value = isClone ? `${agent.name} Copy` : agent.name;
     agentDescInput.value = agent.description || "";
     agentBackendSelect.value = agent.backend || "langgraph";
     populateModelSelect(agentModelSelect, agent.model || defaultModel);
@@ -2228,10 +2569,10 @@
 
   async function init() {
     await Promise.all([loadHealth(), loadCatalog(), loadLangflowFlows()]);
-    const primary = agents.find((a) => a.id === "email_assistant") || agents[0];
-    const workflowAgent = agents.find((a) => a.id === "smart_mail_router") || agents[1];
+    const primary = agents.find((a) => a.id === "data_analyst_workflow") || agents[0];
+    const secondary = agents.find((a) => a.id === "store_appointment_assistant") || agents[1];
     if (primary) openAgentPane(primary);
-    if (workflowAgent && workflowAgent !== primary) openAgentPane(workflowAgent);
+    if (secondary && secondary !== primary) openAgentPane(secondary);
     updatePaneCount();
   }
 

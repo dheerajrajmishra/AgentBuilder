@@ -14,6 +14,7 @@ from urllib.parse import quote
 
 import httpx
 
+from shared.analytics_tools import ANALYTICS_TOOLS
 from shared.config import EMAIL_TOOLS, PROJECT_ROOT
 
 DEFAULT_CUSTOM_TOOLS_PATH = PROJECT_ROOT / "data" / "custom_tools.json"
@@ -228,7 +229,11 @@ class ToolRegistry:
     def __init__(self, storage_path: Path | None = None) -> None:
         self._storage_path = _custom_tools_path(storage_path)
         self._builtin_tools: dict[str, Callable[..., Any]] = {
-            fn.__name__: fn for fn in EMAIL_TOOLS
+            fn.__name__: fn for fn in [*EMAIL_TOOLS, *ANALYTICS_TOOLS]
+        }
+        self._tool_categories: dict[str, str] = {
+            **{fn.__name__: "mailbox" for fn in EMAIL_TOOLS},
+            **{fn.__name__: "analytics" for fn in ANALYTICS_TOOLS},
         }
         self._custom_specs: dict[str, ApiToolSpec] = {}
         self._custom_callables: dict[str, Callable[..., Any]] = {}
@@ -263,7 +268,7 @@ class ToolRegistry:
                 "id": fn.__name__,
                 "name": fn.__name__,
                 "description": (fn.__doc__ or "").strip().splitlines()[0],
-                "category": "mailbox",
+                "category": self._tool_categories.get(fn.__name__, "builtin"),
                 "builtin": True,
             }
             for fn in self._builtin_tools.values()

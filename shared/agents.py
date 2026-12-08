@@ -10,7 +10,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Literal
 
-from shared.config import EMAIL_AGENT_INSTRUCTION, PROJECT_ROOT, get_model_name
+from shared.config import PROJECT_ROOT, get_model_name
 from shared.tools_registry import ToolRegistry
 from shared.workflow import WorkflowSpec
 
@@ -83,119 +83,218 @@ class AgentSpec:
 def build_default_agents(tool_registry: ToolRegistry) -> list[AgentSpec]:
     """Return the built-in agents shown initially in the workspace."""
     model_name = get_model_name()
-    all_builtin_tools = [t["name"] for t in tool_registry.list_tools() if t.get("builtin")]
     return [
         AgentSpec(
-            id="email_assistant",
-            name="Email Assistant",
-            description="Full-featured personal email assistant for reading, searching, and drafting.",
-            instruction=EMAIL_AGENT_INSTRUCTION,
-            backend="adk",
-            model=model_name,
-            tools=all_builtin_tools,
-            workflow=WorkflowSpec(mode="simple"),
-            builtin=True,
-        ),
-        AgentSpec(
-            id="inbox_triage",
-            name="Inbox Triage",
-            description="Read-only triage specialist that prioritizes unread emails, deadlines, and action items.",
-            instruction=(
-                "You are an inbox triage specialist. Search and read emails using your tools, "
-                "prioritize unread or urgent items, extract concrete deadlines and action items, "
-                "and present a concise structured summary citing sender and subject. Never fabricate details."
-            ),
+            id="data_analyst_workflow",
+            name="Data Analyst (LangGraph)",
+            description="Multi-table JSON analyst: joins customers, products, orders & store_visits, dynamically generates multi-chart visuals, and exports .xlsx Excel or interactive HTML dashboards.",
+            instruction="Multi-node LangGraph data analytics, dynamic multi-charting, Excel, and HTML dashboard workflow.",
             backend="langgraph",
             model=model_name,
-            tools=["search_emails", "read_thread", "list_drafts"],
-            workflow=WorkflowSpec(mode="simple"),
-            builtin=True,
-        ),
-        AgentSpec(
-            id="smart_mail_router",
-            name="Smart Mail Workflow",
-            description="Multi-node conditional workflow: routes billing queries to Invoice Specialist and scheduling/other queries to Reply Planner.",
-            instruction="Multi-node conditional router workflow.",
-            backend="langgraph",
-            model=model_name,
-            tools=["search_emails", "read_thread", "create_draft"],
+            tools=[
+                "list_tables",
+                "query_tables",
+                "generate_multi_charts",
+                "generate_chart_spec",
+                "export_to_excel",
+                "save_html_dashboard",
+                "export_to_html",
+            ],
             workflow=WorkflowSpec.from_dict(
                 {
                     "mode": "workflow",
-                    "entry_node": "classifier",
-                    "max_hops": 6,
+                    "entry_node": "schema_inspector",
+                    "max_hops": 8,
                     "nodes": [
                         {
-                            "id": "classifier",
-                            "name": "Intent Router",
+                            "id": "schema_inspector",
+                            "name": "1. Schema Inspector",
+                            "kind": "llm",
+                            "model": model_name,
+                            "instruction": (
+                                "Call `list_tables` ONCE to inspect available tables, columns, and relationships. "
+                                "Then immediately output a brief 2-line summary of which tables & join keys apply, "
+                                "and STOP calling tools. Do NOT attempt to query rows or call any other tool."
+                            ),
+                            "tools": ["list_tables"],
+                            "x": 25,
+                            "y": 150,
+                        },
+                        {
+                            "id": "data_analyst",
+                            "name": "2. Multi-Table Analyst",
+                            "kind": "llm",
+                            "model": model_name,
+                            "instruction": (
+                                "Use ONLY `query_tables` (never invent tools like run_sql) to join, filter, "
+                                "and aggregate the relevant tables. Present the exact numbers, table rows, and "
+                                "key insights in concise Markdown text/bullets (NEVER output raw HTML tags like "
+                                "<div>, <table>, or <html>), then STOP calling tools."
+                            ),
+                            "tools": ["query_tables"],
+                            "x": 230,
+                            "y": 150,
+                        },
+                        {
+                            "id": "output_router",
+                            "name": "3. Output Router",
                             "kind": "router",
                             "model": model_name,
                             "instruction": (
-                                "Classify the user's email request. If it mentions invoices, billing, "
-                                "payments, charges, or costs, reply with 'ROUTE:BILLING' and a 1-line "
-                                "summary. Otherwise reply with 'ROUTE:GENERAL' and a 1-line summary."
+                                "Inspect the user's original question:\n"
+                                "- If the user asked ONLY for HTML report / HTML page export (and NOT a chart/graph and NOT Excel), reply with: ROUTE:HTML_ONLY\n"
+                                "- If the user asked ONLY for Excel/spreadsheet export (and NOT a chart/graph), reply with: ROUTE:EXCEL_ONLY\n"
+                                "- If the user asked for a chart/graph/visual/trend comparison (even if they also asked for Excel or HTML), reply with: ROUTE:VISUAL\n"
+                                "- Otherwise (plain text question), reply with: ROUTE:TEXT_ONLY"
                             ),
                             "tools": [],
-                            "x": 60,
-                            "y": 110,
+                            "x": 435,
+                            "y": 150,
                         },
                         {
-                            "id": "billing_specialist",
-                            "name": "Billing Specialist",
+                            "id": "chart_builder",
+                            "name": "4. Multi-Chart Generator",
                             "kind": "llm",
                             "model": model_name,
                             "instruction": (
-                                "Search and read billing/invoice threads using search_emails and read_thread. "
-                                "Report exact line items, totals, due dates, and discounts."
+                                "Inspect EVERY distinct analysis, breakdown, and insight produced by Multi-Table Analyst above "
+                                "(e.g., Customer Segment, Sales Channel, Product Category, City performance, Monthly trend). "
+                                "Call `generate_multi_charts` ONCE with a `charts_json` array containing ONE chart object per "
+                                "distinct insight/dimension found above (if 3 insights exist, output 3 charts; if 4, output 4; if only 1, output 1). "
+                                "Pick the best `chart_type` for each ('line' for time/monthly series, 'pie' for shares/channel splits, "
+                                "'bar' for rankings/category comparisons) using ONLY exact verified numbers from above. "
+                                "Summarize the generated charts briefly. "
+                                "If the user ALSO asked to export to Excel / xlsx, include the exact token: EXPORT_EXCEL. "
+                                "If the user ALSO asked to build an HTML dashboard/report, include the exact token: EXPORT_HTML."
                             ),
-                            "tools": ["search_emails", "read_thread"],
-                            "x": 360,
+                            "tools": ["generate_multi_charts", "generate_chart_spec"],
+                            "x": 635,
                             "y": 40,
                         },
                         {
-                            "id": "general_responder",
-                            "name": "Inbox Responder",
+                            "id": "excel_exporter",
+                            "name": "5. Excel Exporter",
                             "kind": "llm",
                             "model": model_name,
                             "instruction": (
-                                "Search and read relevant email threads and answer accurately, "
-                                "or draft a reply locally if requested."
+                                "Call `export_to_excel` once to generate a clean .xlsx workbook using "
+                                "the exact analyzed data from above (include a Summary sheet and/or Detail rows sheet). "
+                                "Confirm the filename and sheets created. "
+                                "If the user ALSO asked to export or build an HTML report, end your reply with the exact token: EXPORT_HTML"
                             ),
-                            "tools": ["search_emails", "read_thread", "create_draft"],
-                            "x": 360,
-                            "y": 190,
+                            "tools": ["export_to_excel"],
+                            "x": 635,
+                            "y": 240,
+                        },
+                        {
+                            "id": "html_exporter",
+                            "name": "6. HTML Dashboard Builder",
+                            "kind": "llm",
+                            "model": model_name,
+                            "instruction": (
+                                "Call `export_to_html` ONCE with structured JSON (`title`, `subtitle`, `theme`, "
+                                "`summary_text`, `kpis_json`, `insights_json`, `charts_json` for every insight chart, "
+                                "and `tables_json`) using ONLY verified data from above. "
+                                "The tool builds a complete interactive HTML5 dashboard automatically (tabs, search, sort, "
+                                "CSV, Light/Dark mode, interactive Bar/Line/Pie canvas charts). "
+                                "NEVER output raw HTML, CSS, JS, or ```html blocks in your chat message. "
+                                "Confirm the filename and summarize key takeaways briefly, then STOP."
+                            ),
+                            "tools": ["export_to_html"],
+                            "x": 850,
+                            "y": 150,
                         },
                     ],
                     "edges": [
                         {
-                            "id": "e1",
-                            "source": "classifier",
-                            "target": "billing_specialist",
+                            "id": "da_e1",
+                            "source": "schema_inspector",
+                            "target": "data_analyst",
+                            "condition_type": "always",
+                            "label": "Run queries",
+                        },
+                        {
+                            "id": "da_e2",
+                            "source": "data_analyst",
+                            "target": "output_router",
+                            "condition_type": "always",
+                            "label": "Check output needs",
+                        },
+                        {
+                            "id": "da_e3",
+                            "source": "output_router",
+                            "target": "excel_exporter",
                             "condition_type": "contains",
-                            "condition_value": "ROUTE:BILLING",
-                            "label": "Billing query",
+                            "condition_value": "ROUTE:EXCEL_ONLY",
+                            "label": "Excel only",
                         },
                         {
-                            "id": "e2",
-                            "source": "classifier",
-                            "target": "general_responder",
+                            "id": "da_e4",
+                            "source": "output_router",
+                            "target": "chart_builder",
+                            "condition_type": "contains",
+                            "condition_value": "ROUTE:VISUAL",
+                            "label": "Chart (+ Export)",
+                        },
+                        {
+                            "id": "da_e_html",
+                            "source": "output_router",
+                            "target": "html_exporter",
+                            "condition_type": "contains",
+                            "condition_value": "ROUTE:HTML_ONLY",
+                            "label": "HTML only",
+                        },
+                        {
+                            "id": "da_e5",
+                            "source": "output_router",
+                            "target": "__end__",
                             "condition_type": "default",
-                            "condition_value": "",
-                            "label": "General / other",
+                            "label": "Text answer",
                         },
                         {
-                            "id": "e3",
-                            "source": "billing_specialist",
-                            "target": "__end__",
-                            "condition_type": "always",
-                            "label": "Finish",
+                            "id": "da_e6",
+                            "source": "chart_builder",
+                            "target": "excel_exporter",
+                            "condition_type": "contains",
+                            "condition_value": "EXPORT_EXCEL",
+                            "label": "Also export Excel",
                         },
                         {
-                            "id": "e4",
-                            "source": "general_responder",
+                            "id": "da_e6_html",
+                            "source": "chart_builder",
+                            "target": "html_exporter",
+                            "condition_type": "contains",
+                            "condition_value": "EXPORT_HTML",
+                            "label": "Also export HTML",
+                        },
+                        {
+                            "id": "da_e7",
+                            "source": "chart_builder",
+                            "target": "__end__",
+                            "condition_type": "default",
+                            "label": "Chart ready",
+                        },
+                        {
+                            "id": "da_e8_html",
+                            "source": "excel_exporter",
+                            "target": "html_exporter",
+                            "condition_type": "contains",
+                            "condition_value": "EXPORT_HTML",
+                            "label": "Also export HTML",
+                        },
+                        {
+                            "id": "da_e8",
+                            "source": "excel_exporter",
+                            "target": "__end__",
+                            "condition_type": "default",
+                            "label": "Excel ready",
+                        },
+                        {
+                            "id": "da_e9",
+                            "source": "html_exporter",
                             "target": "__end__",
                             "condition_type": "always",
-                            "label": "Finish",
+                            "label": "HTML ready",
                         },
                     ],
                 }

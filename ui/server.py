@@ -26,6 +26,7 @@ from langraph.agent import (
     stream_langgraph_turn,
 )
 from shared.agents import AgentRegistry, AgentSpec, BackendType
+from shared.analytics_tools import _exports_dir
 from shared.config import ENV_FILE, PROJECT_ROOT, get_model_name, load_project_env
 from shared.evals import EvalRegistry, run_eval_suite
 from shared.guardrails import validate_agent_response, validate_user_prompt
@@ -49,7 +50,7 @@ class ChatRequest(BaseModel):
 
     message: str = Field(..., min_length=1)
     backend: Literal["adk", "langgraph", "langflow"] | None = None
-    agent_id: str = "email_assistant"
+    agent_id: str = "data_analyst_workflow"
     session_id: str | None = None
 
 
@@ -105,7 +106,7 @@ class CreateEvalCaseRequest(BaseModel):
 class RunEvalRequest(BaseModel):
     """Payload for running an evaluation suite against an agent."""
 
-    agent_id: str = "email_assistant"
+    agent_id: str = "data_analyst_workflow"
     backend: Literal["adk", "langgraph", "langflow"] | None = None
     case_ids: list[str] | None = None
 
@@ -303,6 +304,29 @@ def create_app(
         except KeyError as exc:
             raise HTTPException(status_code=404, detail=str(exc)) from exc
         return {"result": result}
+
+    @app.get("/api/exports/{filename}")
+    async def download_export(filename: str, inline: bool = False) -> FileResponse:
+        safe_name = Path(filename).name
+        lower_name = safe_name.lower()
+        if safe_name != filename or not (lower_name.endswith(".xlsx") or lower_name.endswith(".html")):
+            raise HTTPException(status_code=400, detail="Invalid export filename.")
+        target = _exports_dir() / safe_name
+        if not target.exists():
+            raise HTTPException(status_code=404, detail="Export file not found.")
+        if lower_name.endswith(".html"):
+            if inline:
+                return FileResponse(target, media_type="text/html; charset=utf-8")
+            return FileResponse(
+                target,
+                media_type="text/html; charset=utf-8",
+                filename=safe_name,
+            )
+        return FileResponse(
+            target,
+            media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            filename=safe_name,
+        )
 
     @app.get("/api/demo/appointments")
     async def list_demo_appointments() -> dict[str, Any]:
@@ -545,6 +569,31 @@ def create_app(
                     elif event_type == "token":
                         tokens.append(str(item.get("text", "")))
                     yield _sse_event(event_type, item)
+                    if event_type == "tool_result":
+                        res_obj = item.get("result")
+                        if isinstance(res_obj, dict) and res_obj.get("status") == "success":
+                            if isinstance(res_obj.get("chart"), dict):
+                                yield _sse_event(
+                                    "chart",
+                                    {"type": "chart", **res_obj["chart"]},
+                                )
+                            if isinstance(res_obj.get("charts"), list):
+                                for ch in res_obj["charts"]:
+                                    if isinstance(ch, dict):
+                                        yield _sse_event(
+                                            "chart",
+                                            {"type": "chart", **ch},
+                                        )
+                            if isinstance(res_obj.get("export"), dict):
+                                yield _sse_event(
+                                    "export",
+                                    {"type": "export", **res_obj["export"]},
+                                )
+                            if isinstance(res_obj.get("html_export"), dict):
+                                yield _sse_event(
+                                    "html_export",
+                                    {"type": "html_export", **res_obj["html_export"]},
+                                )
 
                 latency_ms = (time.perf_counter() - t0) * 1000.0
                 report = validate_agent_response(

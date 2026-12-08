@@ -2,4 +2,5 @@ google-adk
 langgraph
 langchain-google-genai
 python-dotenv
+openpyxl
 pytest

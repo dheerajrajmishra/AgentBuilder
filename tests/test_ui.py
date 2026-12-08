@@ -249,8 +249,8 @@ def test_ui_list_create_update_and_delete_agents(
     assert listed.status_code == 200
     payload = listed.json()
     agent_ids = {a["id"] for a in payload["agents"]}
-    assert {"email_assistant", "inbox_triage", "smart_mail_router"} <= agent_ids
-    assert len(payload["tools"]) == 5
+    assert {"data_analyst_workflow"} <= agent_ids
+    assert len(payload["tools"]) == 12
     assert len(payload["models"]) >= 3
 
     created = client.post(
@@ -300,7 +300,7 @@ def test_ui_list_create_update_and_delete_agents(
     assert updated.json()["agent"]["backend"] == "adk"
     assert updated.json()["agent"]["workflow"]["mode"] == "workflow"
 
-    del_builtin = client.delete("/api/agents/email_assistant")
+    del_builtin = client.delete("/api/agents/data_analyst_workflow")
     assert del_builtin.status_code == 400
 
     del_custom = client.delete("/api/agents/invoice_auditor")

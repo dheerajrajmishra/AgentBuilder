@@ -173,7 +173,7 @@ def test_eval_scoring_and_api_run(
     run_res = client.post(
         "/api/evals/run",
         json={
-            "agent_id": "email_assistant",
+            "agent_id": "data_analyst_workflow",
             "backend": "langgraph",
             "case_ids": [case_id],
         },

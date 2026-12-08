@@ -1253,6 +1253,81 @@ body {
   overflow: auto;
 }
 
+.chart-card,
+.export-card {
+  width: 100%;
+  background: #0d1320;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chart-card-head,
+.export-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.export-card {
+  flex-direction: row;
+  border-color: rgba(52, 211, 153, 0.45);
+  background: rgba(52, 211, 153, 0.08);
+}
+
+.html-export-card {
+  flex-direction: column;
+  align-items: stretch;
+  border-color: rgba(56, 189, 248, 0.48);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.html-export-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.html-preview-frame {
+  width: 100%;
+  height: 420px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #070b14;
+}
+
+.export-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.chart-canvas {
+  width: 100%;
+  max-width: 620px;
+  height: auto;
+  border-radius: 8px;
+  background: #090d16;
+}
+
+.chart-controls {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.export-link {
+  text-decoration: none;
+}
+
 @media (max-width: 980px) {
   .main-layout {
     flex-direction: column;
