@@ -1189,6 +1189,138 @@
     pane.body.scrollTop = pane.body.scrollHeight;
   }
 
+  function escapeHtml(text) {
+    return String(text || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function stripRawHtmlBlocks(text) {
+    let cleaned = String(text || "");
+    // Hide ```html ... ``` fenced code blocks and raw <!DOCTYPE>/<html>/<div>/<table> dumps
+    cleaned = cleaned.replace(/```html[\s\S]*?(?:```|$)/gi, "");
+    cleaned = cleaned.replace(/<!DOCTYPE\s+html[\s\S]*$/gi, "");
+    cleaned = cleaned.replace(/<html[\s\S]*$/gi, "");
+    cleaned = cleaned.replace(/<(?:div|table|section|style|script)\b[\s\S]*$/gi, "");
+    return cleaned.trim();
+  }
+
+  function formatInlineMarkdown(escapedLine) {
+    return escapedLine
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, "$1<em>$2</em>");
+  }
+
+  function renderMarkdownToHtml(rawText) {
+    const cleaned = stripRawHtmlBlocks(rawText);
+    if (!cleaned) return "";
+
+    // Extract non-html fenced code blocks first
+    const codeBlocks = [];
+    const withPlaceholders = cleaned.replace(/```([a-zA-Z0-9_-]*)\n([\s\S]*?)(?:```|$)/g, (_, _lang, code) => {
+      const idx = codeBlocks.length;
+      codeBlocks.push(`<pre><code>${escapeHtml(code.trimEnd())}</code></pre>`);
+      return `\n@@CODEBLOCK_${idx}@@\n`;
+    });
+
+    const lines = withPlaceholders.split(/\r?\n/);
+    const out = [];
+    let i = 0;
+
+    while (i < lines.length) {
+      const line = lines[i];
+      const trimmed = line.trim();
+
+      if (!trimmed) {
+        i += 1;
+        continue;
+      }
+
+      const cbMatch = trimmed.match(/^@@CODEBLOCK_(\d+)@@$/);
+      if (cbMatch) {
+        out.push(codeBlocks[Number(cbMatch[1])] || "");
+        i += 1;
+        continue;
+      }
+
+      const heading = trimmed.match(/^(#{1,4})\s+(.+)$/);
+      if (heading) {
+        const lvl = heading[1].length;
+        out.push(`<h${lvl}>${formatInlineMarkdown(escapeHtml(heading[2]))}</h${lvl}>`);
+        i += 1;
+        continue;
+      }
+
+      // Markdown table
+      if (
+        trimmed.startsWith("|") &&
+        i + 1 < lines.length &&
+        /^\s*\|?[\s:-]+\|[\s|:-]*$/.test(lines[i + 1])
+      ) {
+        const parseRow = (r) =>
+          r.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+        const headers = parseRow(trimmed);
+        i += 2;
+        const bodyRows = [];
+        while (i < lines.length && lines[i].trim().startsWith("|")) {
+          bodyRows.push(parseRow(lines[i]));
+          i += 1;
+        }
+        const ths = headers.map((h) => `<th>${formatInlineMarkdown(escapeHtml(h))}</th>`).join("");
+        const trs = bodyRows
+          .map(
+            (r) =>
+              `<tr>${headers
+                .map((_, idx) => `<td>${formatInlineMarkdown(escapeHtml(r[idx] ?? ""))}</td>`)
+                .join("")}</tr>`
+          )
+          .join("");
+        out.push(`<div class="md-table-wrap"><table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`);
+        continue;
+      }
+
+      // Unordered list
+      if (/^[-*•]\s+/.test(trimmed)) {
+        const items = [];
+        while (i < lines.length && /^[-*•]\s+/.test(lines[i].trim())) {
+          items.push(`<li>${formatInlineMarkdown(escapeHtml(lines[i].trim().replace(/^[-*•]\s+/, "")))}</li>`);
+          i += 1;
+        }
+        out.push(`<ul>${items.join("")}</ul>`);
+        continue;
+      }
+
+      // Ordered list
+      if (/^\d+\.\s+/.test(trimmed)) {
+        const items = [];
+        while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+          items.push(`<li>${formatInlineMarkdown(escapeHtml(lines[i].trim().replace(/^\d+\.\s+/, "")))}</li>`);
+          i += 1;
+        }
+        out.push(`<ol>${items.join("")}</ol>`);
+        continue;
+      }
+
+      // Paragraph
+      const paraLines = [];
+      while (
+        i < lines.length &&
+        lines[i].trim() &&
+        !/^(#{1,4}\s+|[-*•]\s+|\d+\.\s+|\||@@CODEBLOCK_\d+@@$)/.test(lines[i].trim())
+      ) {
+        paraLines.push(formatInlineMarkdown(escapeHtml(lines[i].trim())));
+        i += 1;
+      }
+      out.push(`<p>${paraLines.join("<br />")}</p>`);
+    }
+
+    return out.join("");
+  }
+
   function appendHtmlExportCard(pane, assistantWrapper, exp) {
     const card = document.createElement("div");
     card.className = "export-card html-export-card";
@@ -1216,39 +1348,22 @@
 
     const previewSrc = exp.preview_url || `${exp.download_url}?inline=true`;
 
-    const toggleBtn = document.createElement("button");
-    toggleBtn.type = "button";
-    toggleBtn.className = "btn btn-sm btn-secondary";
-    toggleBtn.textContent = "Hide Live Preview";
-
     const preview = document.createElement("a");
     preview.href = previewSrc;
     preview.target = "_blank";
     preview.rel = "noopener";
     preview.className = "btn btn-sm btn-ghost export-link";
-    preview.textContent = "↗ Full Tab";
+    preview.textContent = "👁 Preview HTML";
 
     const download = document.createElement("a");
     download.href = exp.download_url;
     download.download = exp.filename || "dashboard.html";
     download.className = "btn btn-sm btn-primary export-link";
-    download.textContent = "⬇ Download HTML";
+    download.textContent = "⬇ Download HTML (.html)";
 
-    actions.append(toggleBtn, preview, download);
+    actions.append(preview, download);
     head.append(info, actions);
-
-    const frame = document.createElement("iframe");
-    frame.className = "html-preview-frame";
-    frame.setAttribute("sandbox", "allow-scripts");
-    frame.src = previewSrc;
-
-    toggleBtn.addEventListener("click", () => {
-      const hidden = frame.style.display === "none";
-      frame.style.display = hidden ? "block" : "none";
-      toggleBtn.textContent = hidden ? "Hide Live Preview" : "Show Live Preview";
-    });
-
-    card.append(head, frame);
+    card.append(head);
     assistantWrapper.appendChild(card);
     pane.body.scrollTop = pane.body.scrollHeight;
   }
@@ -1291,6 +1406,7 @@
     pane.textarea.style.height = "auto";
 
     const assistant = createAssistantBubble(pane, backend);
+    assistant.rawText = "";
     const pendingTools = [];
     pane.controller = new AbortController();
     setPaneStreaming(pane, true);
@@ -1346,7 +1462,11 @@
           } else if (eventName === "tool_result") {
             markToolResult(pane, assistant.traceList, pendingTools, payload.name, payload.result);
           } else if (eventName === "token") {
-            assistant.bubble.textContent += payload.text || "";
+            assistant.rawText += payload.text || "";
+            const rendered = renderMarkdownToHtml(assistant.rawText);
+            if (rendered) {
+              assistant.bubble.innerHTML = rendered;
+            }
             pane.body.scrollTop = pane.body.scrollHeight;
           } else if (eventName === "chart") {
             appendChartCard(pane, assistant.wrapper, payload);

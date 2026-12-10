@@ -87,7 +87,7 @@ def build_default_agents(tool_registry: ToolRegistry) -> list[AgentSpec]:
         AgentSpec(
             id="data_analyst_workflow",
             name="Data Analyst (LangGraph)",
-            description="Multi-table JSON analyst: joins customers, products, orders & store_visits, dynamically generates multi-chart visuals, and exports .xlsx Excel or interactive HTML dashboards.",
+            description="Multi-table SQL Server analyst: joins customers, products, orders & store_visits in AgenticAnalyticsDB, dynamically generates multi-chart visuals, and exports .xlsx Excel or interactive HTML dashboards.",
             instruction="Multi-node LangGraph data analytics, dynamic multi-charting, Excel, and HTML dashboard workflow.",
             backend="langgraph",
             model=model_name,
@@ -112,9 +112,11 @@ def build_default_agents(tool_registry: ToolRegistry) -> list[AgentSpec]:
                             "kind": "llm",
                             "model": model_name,
                             "instruction": (
-                                "Call `list_tables` ONCE to inspect available tables, columns, and relationships. "
-                                "Then immediately output a brief 2-line summary of which tables & join keys apply, "
-                                "and STOP calling tools. Do NOT attempt to query rows or call any other tool."
+                                "If table schemas, columns, and join keys are already present earlier in this "
+                                "conversation history, do NOT call `list_tables` again — reuse that schema, "
+                                "briefly note which tables & join keys apply to this question, and STOP calling tools. "
+                                "Otherwise call `list_tables` ONCE to inspect available tables, columns, and relationships, "
+                                "output a brief 2-line summary of which tables & join keys apply, and STOP calling tools."
                             ),
                             "tools": ["list_tables"],
                             "x": 25,

@@ -3,4 +3,5 @@ langgraph
 langchain-google-genai
 python-dotenv
 openpyxl
+pyodbc
 pytest

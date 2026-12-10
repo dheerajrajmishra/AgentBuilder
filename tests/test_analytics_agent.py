@@ -19,11 +19,13 @@ from shared.analytics_tools import (
     query_tables,
     save_html_dashboard,
 )
+from shared.sql_analytics import clear_schema_cache
 from shared.workflow import validate_workflow
 from ui.server import create_app
 
 
-def test_list_and_join_query_tables() -> None:
+def test_list_and_join_query_tables(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("AGENTICBOT_DB_BACKEND", "json")
     schema = list_tables()
     assert schema["status"] == "success"
     names = {t["table"] for t in schema["tables"]}
@@ -43,6 +45,41 @@ def test_list_and_join_query_tables() -> None:
     by_cat = {row["category"]: row for row in joined["rows"]}
     assert by_cat["Software"]["revenue"] == 9720.0
     assert by_cat["Hardware"]["revenue"] == 5760.0
+
+
+def test_sqlserver_list_and_join_query_tables(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("AGENTICBOT_ANALYTICS_PATH", raising=False)
+    monkeypatch.setenv("AGENTICBOT_DB_BACKEND", "sqlserver")
+    schema = list_tables()
+    assert schema["status"] == "success"
+    assert schema["source"] == "sqlserver"
+    counts = {t["table"]: t["row_count"] for t in schema["tables"]}
+    assert counts["customers"] == 12
+    assert counts["products"] == 8
+    assert counts["orders"] == 25
+    assert counts["store_visits"] == 14
+
+    joined = query_tables(
+        table="orders",
+        join_tables="customers,products",
+        filters_json='{"status": "completed"}',
+        group_by="category",
+        metrics_json='[{"field": "total_amount", "op": "sum", "alias": "revenue"}, {"field": "order_id", "op": "count", "alias": "order_count"}]',
+        sort_by="revenue",
+        descending=True,
+    )
+    assert joined["status"] == "success"
+    assert joined["source"] == "sqlserver"
+    by_cat = {row["category"]: row for row in joined["rows"]}
+    assert by_cat["Software"]["revenue"] > 0
+    assert by_cat["Hardware"]["revenue"] > 0
+    assert by_cat["Services"]["revenue"] > 0
+
+    clear_schema_cache()
+    first = list_tables()
+    second = list_tables()
+    assert first["cached"] is False
+    assert second["cached"] is True
 
 
 def test_chart_spec_and_excel_export_download(

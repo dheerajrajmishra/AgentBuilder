@@ -20,6 +20,7 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
 from shared.config import PROJECT_ROOT
+from shared.sql_analytics import sql_list_tables, sql_query_tables, use_sqlserver
 
 DEFAULT_ANALYTICS_PATH = PROJECT_ROOT / "data" / "analytics_tables.json"
 DEFAULT_EXPORTS_DIR = PROJECT_ROOT / "data" / "exports"
@@ -70,6 +71,8 @@ def list_tables() -> dict[str, Any]:
     Returns:
         Dictionary containing table schemas, row counts, sample rows, and foreign-key relationships.
     """
+    if use_sqlserver():
+        return sql_list_tables()
     store = _load_store()
     tables = store.get("tables", {})
     summary: list[dict[str, Any]] = []
@@ -238,6 +241,24 @@ def query_tables(
     Returns:
         Dictionary with matching/aggregated rows, row count, and column names.
     """
+    if use_sqlserver():
+        try:
+            filters = _parse_json_arg(filters_json, {})
+            metrics = _parse_json_arg(metrics_json, [])
+        except json.JSONDecodeError as exc:
+            return {"status": "error", "message": f"Invalid JSON filter/metrics argument: {exc}"}
+        group_fields = [g.strip() for g in group_by.split(",") if g.strip()]
+        return sql_query_tables(
+            table=table,
+            join_tables=join_tables,
+            filters=filters if isinstance(filters, dict) else {},
+            group_fields=group_fields,
+            metrics=metrics if isinstance(metrics, list) else [],
+            sort_by=sort_by,
+            descending=descending,
+            limit=limit,
+        )
+
     store = _load_store()
     tables = store.get("tables", {})
     relationships = store.get("relationships", [])
